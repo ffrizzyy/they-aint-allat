@@ -9,7 +9,6 @@
 <img class="only-dark" src="icons/lockup-dark.svg" alt="" width="589" height="128">
 </div>
 <h1 data-i18n="night">Night mode</h1>
-<p class="lead" data-i18n="night_help">A quiet way to end the day. Nothing here is tracked.</p>
 </header>
 
 <section class="card"><h2 data-i18n="ns_title">Wind down</h2><ul class="steps" id="steps"></ul></section>
@@ -19,12 +18,12 @@
 <label><span data-i18n="snd_vol">Volume</span><input id="vol" type="range" min="0.05" max="0.6" step="0.05" value="0.25"></label>
 <label><span data-i18n="snd_timer">Stop after</span><select id="tm"><option value="15" data-i18n="tm_15">15 minutes</option><option value="30" selected data-i18n="tm_30">30 minutes</option><option value="60" data-i18n="tm_60">1 hour</option></select></label>
 </div>
-<div class="row"><button class="primary" id="brown" data-i18n="snd_brown">Soft rumble</button><button id="rain" data-i18n="snd_rain">Rain</button><button id="stop" data-i18n="snd_off">Stop sound</button></div>
+<div class="row"><button class="primary" id="brown"><svg class="bi" aria-hidden="true"><use href="#i-wave"/></svg><span data-i18n="snd_brown">Soft rumble</span></button><button id="rain"><svg class="bi" aria-hidden="true"><use href="#i-cloud"/></svg><span data-i18n="snd_rain">Rain</span></button><button id="stop"><svg class="bi" aria-hidden="true"><use href="#i-stop"/></svg><span data-i18n="snd_off">Stop sound</span></button></div>
 <p id="snd" role="status" aria-live="polite"></p></section>
 
 <section class="card"><h2 data-i18n="tom_title">One small thing for tomorrow</h2>
 <form id="tf"><label><span data-i18n="tom_label">What is one small thing you want to do tomorrow?</span><input id="tom" maxlength="200" autocomplete="off" required></label>
-<div class="row"><button class="primary" data-i18n="save">Save</button><button type="button" id="clear" data-i18n="tom_clear">Clear</button></div></form>
+<div class="row"><button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="save">Save</span></button><button type="button" id="clear"><svg class="bi" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="tom_clear">Clear</span></button></div></form>
 <p id="tstate" role="status" aria-live="polite"></p></section>
 
 <footer class="foot">
@@ -32,5 +31,5 @@
 <p><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
 </footer>
 </main>
-<script src="i18n.js"></script><script src="lock.js"></script><script src="night.js"></script>
+<script src="icons.js"></script><script src="i18n.js"></script><script src="lock.js"></script><script src="night.js"></script>
 </body></html>

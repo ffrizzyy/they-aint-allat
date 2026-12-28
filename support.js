@@ -2,9 +2,10 @@ const { t } = TAA;
 const $ = (id) => document.getElementById(id);
 const apply = () => document.querySelectorAll('[data-i18n]').forEach((e) => (e.textContent = t(e.dataset.i18n)));
 const { regions, order } = TAA.resources;
-const link = (text, href, label, blank) => {
-  const a = Object.assign(document.createElement('a'), { className: 'btn' + (blank ? '' : ' primary'), textContent: text, href });
+const link = (text, href, label, blank, icon) => {
+  const a = Object.assign(document.createElement('a'), { className: 'btn' + (blank ? '' : ' primary'), href });
   if (blank) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.append(TAA.icon(icon, 'bi'), Object.assign(document.createElement('span'), { textContent: text }));
   a.setAttribute('aria-label', `${text}: ${label}`);
   return a;
 };
@@ -20,8 +21,8 @@ function render(region) {
     left.append(name, kind);
     const row = document.createElement('div');
     row.className = 'row';
-    if (e.tel) row.append(link(t('sup_call'), 'tel:' + e.tel, e.name));
-    if (e.url) row.append(link(t('sup_site'), e.url, e.name, true));
+    if (e.tel) row.append(link(t('sup_call'), 'tel:' + e.tel, e.name, false, 'phone'));
+    if (e.url) row.append(link(t('sup_site'), e.url, e.name, true, 'globe'));
     const li = document.createElement('li');
     li.append(left, row);
     return li;

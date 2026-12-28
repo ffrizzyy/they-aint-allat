@@ -27,17 +27,47 @@ const migrated = (async () => {
   } catch { /* scripting API unavailable (preview or first run) */ }
 })();
 
-function li(content, actions, label) {
+// Row actions are icon buttons. Each action: { key, icon, onclick, danger, pressed, disabled }.
+function li(content, actions, subject) {
   const row = document.createElement('div');
-  row.className = 'row';
-  for (const [key, fn] of actions) {
-    const b = Object.assign(document.createElement('button'), { textContent: t(key), onclick: fn });
-    b.setAttribute('aria-label', `${t(key)}: ${label}`.slice(0, 80));
+  row.className = 'row acts';
+  for (const a of actions) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ib' + (a.danger ? ' danger' : ''), disabled: !!a.disabled });
+    const name = t(a.key);
+    b.title = name;
+    b.setAttribute('aria-label', subject ? `${name}: ${subject}`.slice(0, 80) : name);
+    if (a.pressed !== undefined) b.setAttribute('aria-pressed', String(!!a.pressed));
+    b.append(TAA.icon(a.icon, 'bi'));
+    if (a.onclick) b.onclick = a.onclick;
     row.append(b);
   }
   const e = document.createElement('li');
   e.append(content, row);
   return e;
+}
+
+// FR-08: stopping protection takes a 5 second wait, then the button arms for a second click.
+function armWait(b, subject) {
+  let n = 5;
+  b.classList.add('arming');
+  b.setAttribute('aria-disabled', 'true');
+  const ico = b.querySelector('svg');
+  const cnt = Object.assign(document.createElement('span'), { className: 'cnt', textContent: t('wait_n', n) });
+  ico.hidden = true;
+  b.append(cnt);
+  const tick = setInterval(() => {
+    n--;
+    if (n > 0) { cnt.textContent = t('wait_n', n); return; }
+    clearInterval(tick);
+    cnt.remove();
+    ico.hidden = false;
+    b.classList.remove('arming');
+    b.classList.add('danger');
+    b.removeAttribute('aria-disabled');
+    const name = t('rm_final');
+    b.title = name;
+    b.setAttribute('aria-label', `${name}: ${subject}`.slice(0, 80));
+  }, 1000);
 }
 const span = (name, chips = [], note = '') => {
   const e = document.createElement('div');
@@ -76,7 +106,11 @@ async function render() {
     const schedule = () => { say('rm_note'); return save((all) => all.map((y) => (y.id === x.id ? { ...y, removeRequestedAt: Date.now() } : y))); };
     const keep = () => save((all) => all.map((y) => { if (y.id !== x.id) return y; const { removeRequestedAt, ...rest } = y; return rest; }));
     // FR-08: removal waits 24 h and is confirmed once more. A trigger added in the last 15 minutes can go at once.
-    const actions = s === 'active' ? [['remove', canRemoveNow(x, now) ? drop : schedule]] : s === 'pending' ? [['keep', keep]] : [['rm_final', drop], ['keep', keep]];
+    const actions = s === 'active'
+      ? [{ key: 'remove', icon: 'trash', danger: canRemoveNow(x, now), onclick: canRemoveNow(x, now) ? drop : schedule }]
+      : s === 'pending'
+        ? [{ key: 'keep', icon: 'undo', onclick: keep }]
+        : [{ key: 'rm_final', icon: 'trash', danger: true, onclick: drop }, { key: 'keep', icon: 'undo', onclick: keep }];
     return li(span(x.value, [t('k_' + x.kind), t('s_' + x.sensitivity), t('l' + x.level)], note), actions, x.value);
   }), 'empty_trig');
   fill($('pool'), pool.map((x) => {
@@ -84,24 +118,22 @@ async function render() {
     if (x.type === 'image') { c = document.createElement('img'); c.src = x.value; c.alt = x.altText || t('pic'); } else c = Object.assign(document.createElement('p'), { className: 'quote', textContent: x.value });
     // FR-07: favorites show up more often, night-only items wait for the night hours.
     const patch = async (fn) => { await set({ pool: (await get('pool', [])).map((y) => (y.id === x.id ? fn(y) : y)) }); render(); };
-    const flag = (key, checked, fn) => {
-      const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked });
-      cb.onchange = () => patch((y) => fn(y, cb.checked));
-      const l = document.createElement('label');
-      l.className = 'check';
-      l.append(cb, document.createTextNode(t(key)));
-      return l;
-    };
+    const subject = x.type === 'image' ? x.altText || t('pic') : x.value;
     const box = document.createElement('div');
-    box.append(c, flag('fav', !!x.favorite, (y, v) => ({ ...y, favorite: v })), flag('night_only', x.pool === 'night', (y, v) => ({ ...y, pool: v ? 'night' : 'day' })));
-    return li(box, [['remove', async () => { await set({ pool: (await get('pool', [])).filter((y) => y.id !== x.id) }); render(); }]], x.type === 'image' ? x.altText || t('pic') : x.value);
+    box.append(c);
+    return li(box, [
+      { key: 'fav', icon: 'star', pressed: !!x.favorite, onclick: () => patch((y) => ({ ...y, favorite: !y.favorite })) },
+      { key: 'night_only', icon: 'moon', pressed: x.pool === 'night', onclick: () => patch((y) => ({ ...y, pool: y.pool === 'night' ? 'day' : 'night' })) },
+      { key: 'remove', icon: 'trash', danger: true, onclick: async () => { await set({ pool: (await get('pool', [])).filter((y) => y.id !== x.id) }); render(); } }
+    ], subject);
   }), 'empty_pool');
   const scripts = (await chrome.scripting.getRegisteredContentScripts()).filter((x) => x.id.startsWith(PREFIX));
   fill($('sites'), scripts.map((x) => {
     const h = x.id.slice(PREFIX.length);
     let armed = false;
     const remove = async (e) => {
-      if (e.currentTarget.getAttribute('aria-disabled') === 'true') return; // aria-disabled keeps keyboard focus on the button
+      const b = e.currentTarget;
+      if (b.getAttribute('aria-disabled') === 'true') return; // aria-disabled keeps keyboard focus on the button
       if (armed) {
         await chrome.scripting.unregisterContentScripts({ ids: [x.id] });
         // Only drop the origins no other watched site still relies on (a parent domain's wildcard may cover a child).
@@ -111,21 +143,10 @@ async function render() {
         if (unused.length) await chrome.permissions.remove({ origins: unused });
         return render();
       }
-      // FR-08: stopping protection takes a 5 second wait, then a second click.
-      const b = e.currentTarget;
-      let n = 5;
-      b.setAttribute('aria-disabled', 'true');
-      b.textContent = t('wait_n', n);
-      const tick = setInterval(() => {
-        n--;
-        if (n > 0) { b.textContent = t('wait_n', n); return; }
-        clearInterval(tick);
-        armed = true;
-        b.removeAttribute('aria-disabled');
-        b.textContent = t('rm_final');
-      }, 1000);
+      armWait(b, h);
+      armed = true;
     };
-    return li(span(h), [['remove', remove]], h);
+    return li(span(h), [{ key: 'remove', icon: 'trash', onclick: remove }], h);
   }), 'empty_sites');
   $('redir').value = st.redirectUrl || '';
   $('tl').querySelector('option[value="3"]').disabled = !st.redirectUrl; // level 3 is opt-in: needs a page you chose

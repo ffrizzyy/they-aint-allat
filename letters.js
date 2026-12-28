@@ -22,15 +22,20 @@ async function render() {
       d.append(summary, node('p', l.body, 'letter'));
       left.append(node('small', label, 'muted'), d);
     }
-    const shred = node('button', t('let_shred'), 'danger');
+    const shred = Object.assign(document.createElement('button'), { type: 'button', className: 'ib danger' });
+    shred.title = t('let_shred');
     shred.setAttribute('aria-label', `${t('let_shred')}: ${label}`);
+    shred.append(TAA.icon('trash', 'bi'));
     shred.onclick = async () => {
       if (!confirm(t('let_shred_confirm'))) return;
       await chrome.storage.local.set({ letters: (await get()).filter((x) => x.id !== l.id) });
       render();
     };
+    const row = document.createElement('div');
+    row.className = 'row acts';
+    row.append(shred);
     const li = document.createElement('li');
-    li.append(left, shred);
+    li.append(left, row);
     return li;
   });
   $('list').replaceChildren(...(rows.length ? rows : [node('li', t('let_empty'), 'empty')]));

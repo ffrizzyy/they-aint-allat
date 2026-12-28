@@ -4,11 +4,9 @@
 <body class="popup"><main>
 <header class="pop-head">
 <div class="brand" role="img" aria-label="they aint allat">
-<img class="only-light" src="icons/lockup-light.svg" alt="" width="589" height="128">
-<img class="only-dark" src="icons/lockup-dark.svg" alt="" width="589" height="128">
+<img src="icons/lockup-light.svg" alt="" width="589" height="128">
 </div>
 </header>
-<p class="pop-sub" data-i18n="label">A pause you set up for yourself</p>
 
 <div id="today" class="pop-card" hidden><p id="todayText"></p><button id="todayDone" data-i18n="today_done">Done</button></div>
 <div id="shown" role="status" aria-live="polite"></div>
@@ -19,7 +17,6 @@
 
 <section class="pop-card">
 <h2 data-i18n="snooze">Snooze</h2>
-<p><small class="muted" data-i18n="snooze_help">Pause pop-ups for a while. You wait 5 seconds first.</small></p>
 <div class="pop-snooze-row">
 <label class="sr" for="snz" data-i18n="snooze">Snooze</label>
 <select id="snz"><option value="15" data-i18n="sn_15">15 minutes</option><option value="60" data-i18n="sn_60">1 hour</option><option value="480" data-i18n="sn_480">8 hours</option></select>
@@ -32,18 +29,18 @@
 <section class="pop-card">
 <h2 data-i18n="more">More</h2>
 <div class="pop-tools">
-<button id="insights" data-i18n="insights">Insights</button>
-<button id="letters" data-i18n="letters">Unsent letters</button>
-<button id="reasons" data-i18n="reasons">Reality check</button>
-<button id="night" data-i18n="night">Night mode</button>
+<button id="insights"><svg class="bi" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="insights">Insights</span></button>
+<button id="letters"><svg class="bi" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="letters">Unsent letters</span></button>
+<button id="reasons"><svg class="bi" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="reasons">Reality check</span></button>
+<button id="night"><svg class="bi" aria-hidden="true"><use href="#i-moon"/></svg><span data-i18n="night">Night mode</span></button>
 </div>
 </section>
 
 <div class="pop-foot">
-<button id="support" data-i18n="support">Need support?</button>
-<button id="settings" data-i18n="settings">Settings</button>
+<button id="support"><svg class="bi" aria-hidden="true"><use href="#i-life"/></svg><span data-i18n="support">Need support?</span></button>
+<button id="settings"><svg class="bi" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i18n="settings">Settings</span></button>
 </div>
 <p class="pop-disclaimer"><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
 </main>
-<script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="popup.js"></script>
+<script src="icons.js"></script><script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="popup.js"></script>
 </body></html>

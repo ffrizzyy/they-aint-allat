@@ -8,27 +8,25 @@ const save = async (reasons) => { await chrome.storage.local.set({ reasons }); r
 async function render() {
   const list = await get();
   const rows = list.map((r, i) => {
-    const text = Object.assign(document.createElement('p'), { textContent: r.text, className: 'item' });
-    text.style.margin = '0 0 4px';
-    const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: r.inPool });
-    cb.onchange = async () => save((await get()).map((x) => (x.id === r.id ? { ...x, inPool: cb.checked } : x)));
-    const check = document.createElement('label');
-    check.className = 'check';
-    check.append(cb, document.createTextNode(t('rea_show')));
     const left = document.createElement('div');
-    left.append(text, check);
+    left.append(Object.assign(document.createElement('p'), { textContent: r.text, className: 'item rea-text' }));
 
-    const btn = (key, fn, disabled) => {
-      const b = Object.assign(document.createElement('button'), { textContent: t(key), onclick: fn, disabled: !!disabled });
-      b.setAttribute('aria-label', `${t(key)}: ${r.text}`.slice(0, 80));
+    const act = (key, icon, fn, o = {}) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ib' + (o.danger ? ' danger' : ''), onclick: fn, disabled: !!o.disabled });
+      const name = t(key);
+      b.title = name;
+      b.setAttribute('aria-label', `${name}: ${r.text}`.slice(0, 80));
+      if (o.pressed !== undefined) b.setAttribute('aria-pressed', String(!!o.pressed));
+      b.append(TAA.icon(icon, 'bi'));
       return b;
     };
     const row = document.createElement('div');
-    row.className = 'row';
+    row.className = 'row acts';
     row.append(
-      btn('up', async () => save(move(await get(), r.id, -1)), i === 0),
-      btn('down', async () => save(move(await get(), r.id, 1)), i === list.length - 1),
-      btn('remove', async () => save((await get()).filter((x) => x.id !== r.id)))
+      act('rea_show', r.inPool ? 'eye' : 'eyeoff', async () => save((await get()).map((x) => (x.id === r.id ? { ...x, inPool: !x.inPool } : x))), { pressed: !!r.inPool }),
+      act('up', 'uparrow', async () => save(move(await get(), r.id, -1)), { disabled: i === 0 }),
+      act('down', 'downarrow', async () => save(move(await get(), r.id, 1)), { disabled: i === list.length - 1 }),
+      act('remove', 'trash', async () => save((await get()).filter((x) => x.id !== r.id)), { danger: true })
     );
     const li = document.createElement('li');
     li.append(left, row);

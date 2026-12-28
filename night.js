@@ -64,9 +64,11 @@ $('clear').onclick = async () => { await chrome.storage.local.remove('tomorrow')
   apply();
   // Wind-down steps. Ticks are not saved: this is a gentle list, not a tracker.
   $('steps').replaceChildren(...[1, 2, 3, 4, 5].map((n) => {
-    const cb = Object.assign(document.createElement('input'), { type: 'checkbox', id: 'step' + n });
+    const cb = Object.assign(document.createElement('input'), { type: 'checkbox', id: 'step' + n, className: 'sr' });
+    const box = Object.assign(document.createElement('span'), { className: 'box' });
+    box.append(TAA.icon('check', 'bi'));
     const label = Object.assign(document.createElement('label'), { className: 'check', htmlFor: 'step' + n });
-    label.append(cb, document.createTextNode(t('ns_' + n)));
+    label.append(cb, box, Object.assign(document.createElement('span'), { className: 'txt', textContent: t('ns_' + n) }));
     const li = document.createElement('li');
     li.append(label);
     return li;

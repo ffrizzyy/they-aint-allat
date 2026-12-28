@@ -11,18 +11,28 @@
 <label class="lang"><span class="sr" data-i18n="h_lang">Language</span>
 <select id="lang"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select></label>
 </header>
-<div class="intro"><h1 class="page-title" data-i18n="settings">Settings</h1><p class="muted" data-i18n="label">A pause you set up for yourself</p></div>
+<h1 class="page-title" data-i18n="settings">Settings</h1>
 
 <div class="layout" id="main-content" tabindex="-1">
 <nav class="side" aria-labelledby="navt"><span id="navt" class="sr" data-i18n="settings">Settings</span>
-<a href="#sec-triggers" data-i18n="h_trig">Your triggers</a><a href="#sec-redirect" data-i18n="h_redirect">My own page</a><a href="#sec-sites" data-i18n="h_sites">Sites to watch</a>
-<a href="#sec-pool" data-i18n="h_pool">Your pop-ups</a><a href="#sec-lock" data-i18n="h_lock">App lock</a><a href="#sec-data" data-i18n="h_data">Your data</a>
+<a href="#sec-triggers"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span data-i18n="nav_trig">Triggers</span></a>
+<a href="#sec-redirect"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span data-i18n="nav_redirect">My page</span></a>
+<a href="#sec-sites"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="nav_sites">Sites</span></a>
+<a href="#sec-pool"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="nav_pool">Pop-ups</span></a>
+<a href="#sec-lock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="nav_lock">Lock</span></a>
+<a href="#sec-data"><svg class="ico" aria-hidden="true"><use href="#i-data"/></svg><span data-i18n="nav_data">Data</span></a>
 <hr>
-<a href="insights.html" data-i18n="insights">Insights</a><a href="letters.html" data-i18n="letters">Unsent letters</a><a href="reasons.html" data-i18n="reasons">Reality check</a><a href="night.html" data-i18n="night">Night mode</a><a href="support.html" data-i18n="support">Need support?</a>
+<div class="side-tools">
+<a href="insights.html"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="insights">Insights</span></a>
+<a href="letters.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="letters">Unsent letters</span></a>
+<a href="reasons.html"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="reasons">Reality check</span></a>
+<a href="night.html"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span data-i18n="night">Night mode</span></a>
+<a href="support.html"><svg class="ico" aria-hidden="true"><use href="#i-life"/></svg><span data-i18n="support">Need support?</span></a>
+</div>
 </nav>
 
 <div class="content">
-<section id="sec-triggers"><header class="sec-head"><h2 data-i18n="h_trig">Your triggers</h2><p class="muted" data-i18n="trig_help">Words that should interrupt you. They stay on this device. Short names (under 5 letters) only match whole words.</p></header>
+<section id="sec-triggers"><header class="sec-head"><span class="sec-ico" aria-hidden="true"><svg class="ico"><use href="#i-bell"/></svg></span><h2 data-i18n="h_trig">Your triggers</h2></header>
 <form id="tf"><div class="grid">
 <label><span data-i18n="value">Word, handle or URL pattern</span><input id="tv" required maxlength="200" autocomplete="off"></label>
 <label><span data-i18n="kind">Type</span><select id="tk">
@@ -30,41 +40,41 @@
 <option value="hashtag" data-i18n="k_hashtag">Hashtag</option><option value="place" data-i18n="k_place">Place</option><option value="text" data-i18n="k_text">Free text</option><option value="url" data-i18n="k_url">URL pattern (* allowed)</option></select></label>
 <label><span data-i18n="sens">Sensitivity</span><select id="ts"><option value="strict" data-i18n="s_strict">Strict</option><option value="normal" selected data-i18n="s_normal">Normal</option><option value="loose" data-i18n="s_loose">Loose</option></select></label>
 <label><span data-i18n="level">Intervention</span><select id="tl"><option value="0" data-i18n="l0">Level 0: small nudge</option><option value="1" selected data-i18n="l1">Level 1: blur and card</option><option value="2" data-i18n="l2">Level 2: pause with timer</option><option value="3" data-i18n="l3" disabled>Level 3: go to my own page</option></select></label>
-</div><button class="primary" data-i18n="add">Add</button></form>
+</div><button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add">Add</span></button></form>
 <ul id="triggers"></ul></section>
 
-<section id="sec-redirect"><header class="sec-head"><h2 data-i18n="h_redirect">My own page</h2><p class="muted" data-i18n="redirect_help">Level 3 sends you to this page instead of showing a card. You choose it, and it never turns on by itself. It must be an https address.</p></header>
+<section id="sec-redirect"><header class="sec-head"><span class="sec-ico" aria-hidden="true"><svg class="ico"><use href="#i-link"/></svg></span><h2 data-i18n="h_redirect">My own page</h2></header>
 <form id="rdf" class="inline"><label><span data-i18n="redirect_label">Address of your page</span><input id="redir" type="url" maxlength="500" placeholder="https://" autocomplete="off"></label>
-<button class="primary" data-i18n="save">Save</button><button type="button" id="redirClear" data-i18n="remove">Remove</button></form></section>
+<button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="save">Save</span></button><button type="button" id="redirClear" class="danger"><svg class="bi" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="remove">Remove</span></button></form></section>
 
-<section id="sec-sites"><header class="sec-head"><h2 data-i18n="h_sites">Sites to watch</h2><p class="muted" data-i18n="sites_help">The extension reads pages only on sites you add. It looks at the address, title, search boxes, visible text, image descriptions and links, in memory, and never stores page content.</p></header>
-<form id="sf" class="inline"><label><span data-i18n="site">Site (example: instagram.com)</span><input id="sv" required autocomplete="off" placeholder="instagram.com"></label><button class="primary" data-i18n="grant">Allow this site</button></form>
+<section id="sec-sites"><header class="sec-head"><span class="sec-ico" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span><h2 data-i18n="h_sites">Sites to watch</h2></header>
+<form id="sf" class="inline"><label><span data-i18n="site">Site (example: instagram.com)</span><input id="sv" required autocomplete="off" placeholder="instagram.com"></label><button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="grant">Allow this site</span></button></form>
 <ul id="sites"></ul></section>
 
-<section id="sec-pool"><header class="sec-head"><h2 data-i18n="h_pool">Your pop-ups</h2><p class="muted" data-i18n="pool_help">What appears when a trigger fires: a line that calms you, a picture that makes you laugh, why it ended.</p></header>
-<form id="pf" class="inline subcard"><label><span data-i18n="text_item">A line</span><input id="pt" maxlength="500" autocomplete="off"></label><button class="primary" data-i18n="add_text">Add line</button></form>
+<section id="sec-pool"><header class="sec-head"><span class="sec-ico" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span><h2 data-i18n="h_pool">Your pop-ups</h2></header>
+<form id="pf" class="inline subcard"><label><span data-i18n="text_item">A line</span><input id="pt" maxlength="500" autocomplete="off"></label><button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="add_text">Add line</span></button></form>
 <form id="pi" class="subcard"><div class="grid"><label><span data-i18n="img_item">A picture</span><input id="pfile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required></label>
-<label><span data-i18n="alt">Describe the picture (for screen readers)</span><input id="palt" required maxlength="300" autocomplete="off"></label></div><button class="primary" data-i18n="add_img">Add picture</button></form>
+<label><span data-i18n="alt">Describe the picture</span><input id="palt" required maxlength="300" autocomplete="off"></label></div><button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-img"/></svg><span data-i18n="add_img">Add picture</span></button></form>
 <ul id="pool"></ul></section>
 
-<section id="sec-lock"><header class="sec-head"><h2 data-i18n="h_lock">App lock</h2><p class="muted" data-i18n="lock_help">Asks for a passphrase before showing your lists, so people nearby cannot browse them. It does not encrypt your data. The support page never needs it.</p></header>
+<section id="sec-lock"><header class="sec-head"><span class="sec-ico" aria-hidden="true"><svg class="ico"><use href="#i-lock"/></svg></span><h2 data-i18n="h_lock">App lock</h2></header>
 <p id="lockstate" role="status" class="statepill"></p>
-<form id="lockf"><div class="grid"><label><span data-i18n="lock_new">New passphrase (at least 8 characters)</span><input id="lp" type="password" autocomplete="new-password"></label>
+<form id="lockf"><div class="grid"><label><span data-i18n="lock_new">New passphrase (8 or more characters)</span><input id="lp" type="password" autocomplete="new-password"></label>
 <label><span data-i18n="lock_after">Lock again after</span><select id="lm"><option value="1" data-i18n="m_1">1 minute</option><option value="5" selected data-i18n="m_5">5 minutes</option><option value="15" data-i18n="m_15">15 minutes</option><option value="60" data-i18n="m_60">1 hour</option></select></label></div>
-<button class="primary" data-i18n="lock_set">Turn on lock</button></form>
-<form id="lockoff" class="inline" hidden><label><span data-i18n="lock_current">Current passphrase</span><input id="lc" type="password" autocomplete="current-password"></label><button data-i18n="lock_off">Turn off lock</button></form></section>
+<button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="lock_set">Turn on lock</span></button></form>
+<form id="lockoff" class="inline" hidden><label><span data-i18n="lock_current">Current passphrase</span><input id="lc" type="password" autocomplete="current-password"></label><button><svg class="bi" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="lock_off">Turn off lock</span></button></form></section>
 
-<section id="sec-data"><header class="sec-head"><h2 data-i18n="h_data">Your data</h2><p class="muted" id="count"></p></header>
-<div class="row"><button id="exp" data-i18n="export">Export JSON</button><button id="imp" data-i18n="import">Import JSON</button></div>
-<div class="danger-zone"><button id="wipe" class="danger" data-i18n="del_all">Delete everything</button></div>
+<section id="sec-data"><header class="sec-head"><span class="sec-ico" aria-hidden="true"><svg class="ico"><use href="#i-data"/></svg></span><div><h2 data-i18n="h_data">Your data</h2><p class="muted" id="count"></p></div></header>
+<div class="row"><button id="exp"><svg class="bi" aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="export">Export JSON</span></button><button id="imp"><svg class="bi" aria-hidden="true"><use href="#i-up"/></svg><span data-i18n="import">Import JSON</span></button></div>
+<div class="danger-zone"><button id="wipe" class="danger"><svg class="bi" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="del_all">Delete everything</span></button></div>
 <input id="ifile" type="file" accept="application/json" hidden></section>
 
-<section id="support"><header class="sec-head"><h2 data-i18n="h_support">Support</h2><p class="muted" data-i18n="sup_help">If things feel heavy, talk to someone. These directories list local helplines.</p></header>
-<a class="btn primary" href="support.html" data-i18n="support">Need support?</a></section>
+<section id="support"><header class="sec-head"><span class="sec-ico" aria-hidden="true"><svg class="ico"><use href="#i-life"/></svg></span><h2 data-i18n="h_support">Support</h2></header>
+<a class="btn primary" href="support.html"><svg class="bi" aria-hidden="true"><use href="#i-life"/></svg><span data-i18n="support">Need support?</span></a></section>
 
 <p class="foot"><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
 </div></div>
 <p id="msg" role="status" aria-live="polite"></p>
 </main>
-<script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="matcher.js"></script><script src="options.js"></script>
+<script src="icons.js"></script><script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="matcher.js"></script><script src="options.js"></script>
 </body></html>

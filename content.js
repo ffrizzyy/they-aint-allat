@@ -158,16 +158,17 @@
   const CSS = `
   *{box-sizing:border-box}
   .wrap{--surface:#FFFFFF;--fg:#10202B;--muted:#4C6370;--line:#CFE9DD;--line-strong:#3E9480;--accent:#10202B;--accent-hover:#1E3B4A;--on:#C9F7D8;--focus:#0B7A6B;
+    --grad:linear-gradient(135deg,#C9F7D8 0%,#5EE0C8 100%);--grad-ink:#10202B;
     font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg)}
   @media (prefers-color-scheme:dark){.wrap{--surface:#112530;--fg:#E9F7F2;--muted:#9FBDC2;--line:#23414F;--line-strong:#4E7D90;--accent:#5EE0C8;--accent-hover:#8BEDDC;--on:#10202B;--focus:#7FE9D2}}
   .lv1,.lv2{position:fixed;inset:0;display:grid;place-items:center;padding:16px}
   .lv1{background:rgb(11 23 32/.45);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1)}
-  .lv2{background:#F2FAF6}
-  @media (prefers-color-scheme:dark){.lv2{background:#0B1720}}
+  .lv2{background-color:#F2FAF6;background-image:radial-gradient(700px 380px at 50% -140px,#D2F7E7 0%,rgba(210,247,231,0) 72%)}
+  @media (prefers-color-scheme:dark){.lv2{background-color:#0B1720;background-image:radial-gradient(700px 380px at 50% -140px,#123C3B 0%,rgba(18,60,59,0) 72%)}}
   .lv0{width:min(360px,calc(100vw - 32px))}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px;width:min(460px,100%);
+  .card{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad) border-box;border:2px solid transparent;border-radius:24px;padding:18px;width:min(460px,100%);
     box-shadow:0 24px 64px rgb(8 14 20/.4);animation:in 300ms cubic-bezier(.16,1,.3,1)}
-  .top{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:.8rem;font-weight:600;letter-spacing:.01em}
+  .top{display:flex;align-items:center;gap:10px;margin:-18px -18px 14px;padding:10px 18px;border-radius:22px 22px 0 0;background:var(--grad);color:#10202B;font-size:.8rem;font-weight:600;letter-spacing:.01em}
   .top svg{flex:none;display:block}
   .tile{border-radius:16px;padding:20px;margin-bottom:14px;display:grid;place-items:center;text-align:center;min-height:96px;font-size:1.125rem;line-height:1.6}
   .tile img{max-width:100%;max-height:50vh;border-radius:12px;display:block}
@@ -177,11 +178,11 @@
   .timer:empty{display:none}
   .row{display:flex;gap:8px;flex-wrap:wrap}
   button{font:inherit;font-weight:600;min-height:46px;padding:0 16px;border-radius:14px;cursor:pointer;border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);flex:1;
-    transition:background-color .15s,border-color .15s,transform .12s}
+    transition:background-color .15s,border-color .15s,transform .12s,filter .15s}
   button:hover{background:rgba(127,127,127,.12)}
   button:active:not(:disabled){transform:translateY(1px)}
-  button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
-  button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  button.primary{background:var(--grad);border-color:transparent;color:var(--grad-ink)}
+  button.primary:hover{background:var(--grad);border-color:transparent;filter:brightness(.96)}
   button:disabled{opacity:.5;cursor:not-allowed}
   button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   button.link{display:block;flex:none;margin:8px auto 0;min-height:40px;padding:0 10px;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-weight:500;font-size:.875rem}

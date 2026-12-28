@@ -9,7 +9,6 @@
 <img class="only-dark" src="icons/lockup-dark.svg" alt="" width="589" height="128">
 </div>
 <h1 data-i18n="letters">Unsent letters</h1>
-<p class="lead" data-i18n="let_help">Write what you want to say. You do not have to send it. A locked letter stays hidden from you until the date you pick.</p>
 </header>
 
 <section class="card">
@@ -17,7 +16,7 @@
 <label><span data-i18n="let_body">Your letter</span><textarea id="body" class="long" required maxlength="20000"></textarea></label>
 <div class="inline">
 <label><span data-i18n="let_delay">Hide it for</span><select id="delay"><option value="1" data-i18n="d_1">1 day</option><option value="3" data-i18n="d_3">3 days</option><option value="7" selected data-i18n="d_7">7 days</option><option value="30" data-i18n="d_30">30 days</option></select></label>
-<button class="primary" data-i18n="let_lock">Lock this letter</button>
+<button class="primary"><svg class="bi" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="let_lock">Lock this letter</span></button>
 </div>
 </form>
 <p id="msg" role="status" aria-live="polite"></p>
@@ -30,5 +29,5 @@
 <p><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
 </footer>
 </main>
-<script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="letters.js"></script>
+<script src="icons.js"></script><script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="letters.js"></script>
 </body></html>

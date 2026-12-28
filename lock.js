@@ -41,8 +41,8 @@
       if (settings.locale) { TAA.lang = settings.locale; document.documentElement.lang = TAA.lang; }
       const { t } = TAA;
       const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-      const pass = el('input', { type: 'password', autocomplete: 'current-password', required: true, id: 'lock-pass' });
-      const label = el('label', {}, el('span', { textContent: t('lock_pass') }), pass);
+      const pass = el('input', { type: 'password', autocomplete: 'current-password', required: true, id: 'lock-pass', placeholder: t('lock_pass') });
+      const label = el('label', {}, el('span', { className: 'sr', textContent: t('lock_pass') }), pass);
       const err = el('p', { id: 'lock-err' });
       err.setAttribute('role', 'alert');
       const form = el('form', {}, label, el('button', { className: 'primary', textContent: t('lock_unlock') }), err);
@@ -54,7 +54,7 @@
       brand.setAttribute('role', 'img');
       brand.setAttribute('aria-label', t('title'));
       const box = el('div', { className: 'lock-wrap' },
-        el('div', { className: 'card lock-card' }, brand, el('h1', { textContent: t('lock_title') }), el('p', { className: 'muted', textContent: t('lock_prompt') }), form, el('p', {}, help), el('p', {}, forgot)));
+        el('div', { className: 'card lock-card' }, brand, el('h1', { textContent: t('lock_title') }), form, el('div', { className: 'lock-foot' }, help, forgot)));
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-modal', 'true');
       box.setAttribute('aria-label', t('lock_title'));

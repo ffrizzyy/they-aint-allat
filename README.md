@@ -63,7 +63,7 @@ Open `demo/index.html`. It runs the same matcher and pop-up logic in a plain web
 - **Mark:** the skeptical-eyes squircle in `icons/icon.svg`, with raster sizes in `icons/icon16|32|48|128.png` and the store icon in `store/store-icon-128.png`.
 - **Wordmark:** `icons/lockup-light.svg` and `icons/lockup-dark.svg` on pages, `icons/mono-dark.svg` and `icons/mono-white.svg` for single colour use.
 - **Colours:** mint gradient `#C9F7D8 → #5EE0C8`, ink `#10202B`. Both are defined once in `ui.css` and again in the overlay styles in `content.js`; light and dark themes both ship. The pop-up overlay, popup, settings, Insights, letters, reality check, night mode, support page and demo all use the same tokens.
-- **Type:** Poppins (400, 500, 600, 700) is bundled locally in `fonts/` under the SIL Open Font License (`fonts/OFL.txt`). No font is fetched from the network.
+- **Type:** Fredoka (600, 700) for the brand, headings, buttons and large numbers; the system font for body text, labels and typed text. Fredoka is bundled locally in `fonts/` under the SIL Open Font License (`fonts/OFL.txt`); the wordmark is Fredoka 700 converted to shapes. No font is fetched from the network, and the overlay never loads Fredoka.
 - **Store art:** `store/promo-440x280.png` and `store/promo-440x280.svg`.
 
 ### Updating from she aint allat
@@ -127,7 +127,7 @@ node matcher.test.js && node rules.test.js && node stats.test.js && node manifes
 | `background.js` | Picks pool items, writes the event log, migrates old site watchers |
 | `options.*`, `popup.*` | Settings page and toolbar popup |
 | `manifest.firefox.json`, `build.js` | Firefox manifest and the script that builds `dist/chrome`, `dist/firefox` and the store zips |
-| `ui.css`, `fonts/` | Design tokens, components and the bundled Poppins font (OFL) |
+| `ui.css`, `fonts/` | Design tokens, components and the bundled Fredoka font (OFL) |
 | `icons/`, `PRIVACY.md`, `store/` | Brand icons and lockups, privacy policy, store listings and the publishing guide |
 | `support.*`, `resources.js` | Support page and its region data |
 | `lock.js`, `night.*` | App lock, night mode and sleep sounds |
@@ -140,4 +140,4 @@ M1 plus pre-emptive blur, "Why did this fire?", delayed removal, Insights, unsen
 
 ## License
 
-MIT for the code, see [LICENSE](LICENSE). Poppins is under the SIL Open Font License, see `fonts/OFL.txt`.
+MIT for the code, see [LICENSE](LICENSE). Fredoka is under the SIL Open Font License, see `fonts/OFL.txt`.

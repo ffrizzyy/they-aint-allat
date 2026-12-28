@@ -38,7 +38,10 @@ for (const f of ['icons/icon.svg', 'icons/lockup-light.svg', 'icons/lockup-dark.
 }
 const css = fs.readFileSync('ui.css', 'utf8');
 const fonts = [...css.matchAll(/url\(["']?([^"')]+\.woff2)["']?\)/g)].map((m) => m[1]);
-assert(fonts.length >= 4, 'ui.css should embed the local Poppins weights');
+assert(fonts.length >= 2, 'ui.css should embed the local Fredoka weights');
+assert(/--font-display:\s*"Fredoka"/.test(css), 'display font stack should start with Fredoka');
+assert(/--font-body:\s*system-ui/.test(css), 'body font stack should be the system font');
+assert(!/poppins/i.test(css), 'old Poppins references should be gone');
 for (const f of fonts) assert(fs.existsSync(path.normalize(f)), `missing font ${f}`);
 assert(css.includes('--brand:#5EE0C8') || /--brand:\s*#5EE0C8/i.test(css), 'mint brand token missing');
 assert(/--ink:\s*#10202B/i.test(css), 'ink token missing');
