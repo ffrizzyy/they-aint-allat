@@ -51,6 +51,7 @@ Temporary add-ons are removed when Firefox closes. Before you publish it, change
 - **Stopping protection takes a pause too.** Removing a watched site waits 5 seconds and asks twice.
 - **Favorites and a night pool**: mark pop-up items as favorites (they show up 3 times as often) or night only (10 pm to 6 am).
 - **Night mode**: a short wind-down list, soft sleep sounds made on your device (no files, no network) and one small thing for tomorrow that comes back in the popup the next day.
+- **More tools in Settings**: the sidebar links to Insights, Unsent letters, Reality check, Night mode and Support.
 - **App lock**: an optional passphrase before the popup and settings pages show your lists. It hides things from people nearby. It does not encrypt your data. The support page is never behind it, and "forgot it" erases everything and starts over.
 
 ## Try it without installing
@@ -72,7 +73,7 @@ Nothing needs to be re-entered. Load the folder in place and your triggers, pop-
 
 ## Insights
 
-The toolbar popup opens an Insights page: detours per day, when urges show up by hour and weekday, which sites they come from, and a one line comparison with last week. Wording is kind and never counts slips against you. Everything is a table you can read with a screen reader, and you can export a CSV.
+The Insights page (in the Settings sidebar) shows detours per day, when urges show up by hour and weekday, which sites they come from, and a one line comparison with last week. Wording is kind and never counts slips against you. Everything is a table you can read with a screen reader, and you can export a CSV.
 
 ## Unsent letters
 

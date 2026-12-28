@@ -22,7 +22,7 @@ self-help, wellbeing, privacy, focus, pop-up
 
 ## Support site
 
-https://github.com/ffrizzyy/they-aint-allat/issues
+https://github.com/ffrizzyy/she-aint-allat/issues
 
 ## Privacy policy
 

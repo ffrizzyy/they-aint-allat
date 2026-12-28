@@ -105,7 +105,7 @@ async function handle(msg, sender) {
     await chrome.tabs.create({ url: chrome.runtime.getURL('support.html') });
     return;
   }
-  if (msg.type === 'manual') { // popup: urge button (FR-03) and "I looked anyway" (FR-11)
+  if (msg.type === 'manual') { // popup: urge button (FR-03); 'looked' stays valid for events logged by older builds
     await logEvent({ id: crypto.randomUUID(), at: Date.now(), domain: '', triggerId: null, level: null, response: msg.response });
     return msg.response === 'manual' ? pick() : null;
   }
