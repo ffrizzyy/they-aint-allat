@@ -67,7 +67,8 @@
 [hidden]{display:none!important}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);background-image:var(--bg-tint);background-repeat:no-repeat;color:var(--fg);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+body:not(.popup)::before{content:"";position:fixed;inset:0 0 auto;height:4px;background:var(--gradient);z-index:60}
 main{max-width:760px;margin:0 auto;padding:22px 18px 56px}
 h1,h2,h3,caption{font-family:var(--font-display)}
 h1{font-size:clamp(1.6rem,4vw,2.15rem);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
@@ -91,9 +92,16 @@ a:hover{color:var(--fg)}
   :root:not([data-theme="light"]) .only-dark{display:block!important}
 }
 .pagehead{margin-bottom:20px}
+.pagehead .brand{display:flex;padding:2px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
 .pagehead .brand img{height:30px}
-.pagehead h1{margin:16px 0 8px}
+.pagehead h1{margin:0 0 8px}
 .lead{font-size:.98rem;color:var(--muted);max-width:62ch;margin:0}
+
+.lang-switch{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm)}
+.lang-switch button{min-height:34px;min-width:46px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.82rem;letter-spacing:.02em}
+.lang-switch button:hover{background:var(--surface-2);border:0;color:var(--fg)}
+.lang-switch button[aria-pressed="true"]{background:var(--gradient);color:var(--ink)}
+.lang-switch button[aria-pressed="true"]:hover{background:var(--gradient);color:var(--ink);filter:brightness(.96)}
 
 /* Forms and buttons */
 label{display:grid;gap:5px;font-weight:600;font-size:.8rem;letter-spacing:.01em;color:var(--muted);margin-bottom:10px}
@@ -189,9 +197,8 @@ details[open]>summary::after{transform:rotate(-135deg)}
 
 /* Settings page */
 main.settings{max-width:1000px}
-.settings .top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}
-.settings .top .brand img{height:38px}
-.settings .lang{margin:0;width:200px}
+.settings .top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:2px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.settings .top .brand img{height:30px}
 .settings .page-title{font-size:clamp(1.35rem,2.4vw,1.65rem);margin:0 0 14px}
 .settings .layout{display:grid;grid-template-columns:216px minmax(0,1fr);gap:20px;align-items:start;outline:none}
 .settings .side{position:sticky;top:16px;display:grid;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
@@ -289,7 +296,7 @@ body.popup .lock-card{width:332px;max-width:none;padding:22px 18px 14px}
 /* Popup */
 body.popup{width:360px;min-width:360px}
 body.popup main{padding:14px 14px 12px;max-width:none}
-.pop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gradient);border-radius:18px;padding:11px 16px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.pop-head{display:flex;align-items:center;padding:2px 2px 0;margin-bottom:12px}
 .pop-head .brand img{height:26px}
 .pop-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow-sm)}
 .pop-card h2{font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
@@ -297,8 +304,6 @@ body.popup main{padding:14px 14px 12px;max-width:none}
 .pop-actions{display:grid;gap:8px;margin-bottom:8px}
 .pop-actions button{width:100%;min-height:46px;font-size:1rem}
 .pop-actions button.primary{box-shadow:var(--shadow)}
-.pop-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.pop-tools button{width:100%;font-weight:600;font-size:.84rem;padding:0 8px;min-height:40px;gap:7px}
 .pop-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
 .pop-foot button{width:100%;font-weight:600;font-size:.84rem;padding:0 8px;min-height:40px;gap:7px}
 .pop-disclaimer{margin:8px 0 0;text-align:center;font-size:.7rem}
@@ -311,4 +316,3 @@ body.popup main{padding:14px 14px 12px;max-width:none}
 #today p{font-weight:600}
 #today button{border-color:transparent;background:var(--ink);color:var(--mint-soft)}
 #shown .tile{margin:0 0 8px}
-.tile.soft{background:var(--surface-2);color:var(--fg)}

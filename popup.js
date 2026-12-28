@@ -3,7 +3,6 @@ const $ = (id) => document.getElementById(id);
 const apply = () => document.querySelectorAll('[data-i18n]').forEach((e) => (e.textContent = t(e.dataset.i18n)));
 
 const { SNOOZE_MINUTES, tomorrowDue } = TAA.rules;
-const open = (page) => chrome.tabs.create({ url: chrome.runtime.getURL(page) });
 
 async function init() {
   const { settings = {}, tomorrow } = await chrome.storage.local.get(['settings', 'tomorrow']);
@@ -77,17 +76,5 @@ function tile(item) {
 
 // FR-03: manual urge button. Shows a pool item here and logs it (no URL, no domain).
 $('urge').onclick = async () => $('shown').replaceChildren(tile(await chrome.runtime.sendMessage({ type: 'manual', response: 'manual' })));
-// FR-11: slip-friendly. Logs without penalty, replies kindly.
-$('looked').onclick = async () => {
-  await chrome.runtime.sendMessage({ type: 'manual', response: 'looked' });
-  const d = document.createElement('div');
-  d.className = 'tile soft';
-  d.textContent = t('looked_ok');
-  $('shown').replaceChildren(d);
-};
-$('insights').onclick = () => open('insights.html');
-$('letters').onclick = () => open('letters.html');
-$('reasons').onclick = () => open('reasons.html');
-$('night').onclick = () => open('night.html');
 $('settings').onclick = () => chrome.runtime.openOptionsPage();
 $('support').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('support.html') }); // SAF-04: two taps

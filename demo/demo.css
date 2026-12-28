@@ -1,9 +1,9 @@
 fieldset{border:1px solid var(--line);border-radius:var(--r-card);margin:0 0 14px;padding:10px 16px 12px;display:grid;gap:2px}
 legend{font-weight:600;font-size:.82rem;color:var(--muted);padding:0 6px}
 fieldset .check{margin:4px 0}
-.demo-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-.demo-top .brand img{height:32px}
-.demo-top .lang{width:200px;margin:0}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:2px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.demo-top .brand{display:inline-flex;border:0;padding:0;margin:0}
+.demo-top .brand img{height:30px}
 #demo{margin-bottom:16px}
 #t-privacy{margin-bottom:16px}
 

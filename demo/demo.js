@@ -23,7 +23,7 @@ const t = (k) => D[lang][k];
 function labels() {
   document.documentElement.lang = lang;
   document.title = t('title') + ' · they aint allat';
-  $('lang').value = lang;
+  document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const map = { 't-title': 'title', 't-intro': 'intro', 't-privacy': 'privacy', 'l-words': 'words', 'l-level': 'level', lv0: 'lv0', lv1: 'lv1', lv2: 'lv2', 'l-box': 'box', 't-hint': 'hint', 't-disc': 'disc', 'l-lang': 'lang', 't-skip': 'skip' };
   for (const [id, key] of Object.entries(map)) $(id).textContent = t(key);
 }
@@ -83,5 +83,10 @@ $('box').addEventListener('input', () => {
     if (!open && M.scan(matcher(), $('box').value, { compact: true }) !== null) show(+document.querySelector('input[name=lv]:checked').value);
   }, 150);
 });
-$('lang').onchange = () => { lang = $('lang').value; labels(); };
+document.querySelector('.lang-switch').onclick = (e) => {
+  const b = e.target.closest('button[data-lang]');
+  if (!b || b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  labels();
+};
 labels();

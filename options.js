@@ -93,7 +93,8 @@ function hostOf(raw) {
 async function render() {
   await migrated;
   const st = await get('settings', {});
-  $('lang').value = TAA.lang = st.locale || TAA.lang;
+  TAA.lang = st.locale || TAA.lang;
+  document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === TAA.lang)));
   document.documentElement.lang = TAA.lang;
   document.title = `${t('settings')} · ${t('title')}`;
   apply();
@@ -154,8 +155,10 @@ async function render() {
   $('count').textContent = `${t('locale_note')} ${(await get('events', [])).length}`;
 }
 
-$('lang').onchange = async () => {
-  const settings = { ...(await get('settings', {})), locale: $('lang').value };
+document.querySelector('.lang-switch').onclick = async (e) => {
+  const b = e.target.closest('button[data-lang]');
+  if (!b || b.dataset.lang === TAA.lang) return;
+  const settings = { ...(await get('settings', {})), locale: b.dataset.lang };
   await set({ settings });
   render();
 };
