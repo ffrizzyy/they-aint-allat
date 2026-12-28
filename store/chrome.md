@@ -73,11 +73,11 @@ Then tick all three certifications. They are true: data is not sold, not used fo
 ## Privacy policy URL
 
 Use the link to PRIVACY.md in your public repository, for example:
-https://github.com/ffrizzyy/she-aint-allat/blob/main/PRIVACY.md
+https://github.com/ffrizzyy/they-aint-allat/blob/main/PRIVACY.md
 
 ## Support URL
 
-https://github.com/ffrizzyy/she-aint-allat/issues
+https://github.com/ffrizzyy/they-aint-allat/issues
 
 ## Instructions for testing (Test instructions field)
 
