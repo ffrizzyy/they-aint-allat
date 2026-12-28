@@ -6,13 +6,15 @@ const zlib = require('zlib');
 const version = JSON.parse(fs.readFileSync('manifest.json', 'utf8')).version;
 const isRuntime = (f) => /\.(js|html|css)$/.test(f) && !/\.test\.js$/.test(f) && !/^build/.test(f);
 const rootFiles = fs.readdirSync('.').filter(isRuntime);
-const iconFiles = fs.readdirSync('icons').filter((f) => f.endsWith('.png')).map((f) => `icons/${f}`);
+const iconFiles = fs.readdirSync('icons').map((f) => `icons/${f}`);
+const fontFiles = fs.readdirSync('fonts').filter((f) => /\.(woff2|txt)$/.test(f)).map((f) => `fonts/${f}`);
 
 function stage(target, manifest) {
   const out = `dist/${target}`;
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(`${out}/icons`, { recursive: true });
-  for (const f of [...rootFiles, ...iconFiles]) fs.copyFileSync(f, `${out}/${f}`);
+  fs.mkdirSync(`${out}/fonts`, { recursive: true });
+  for (const f of [...rootFiles, ...iconFiles, ...fontFiles]) fs.copyFileSync(f, `${out}/${f}`);
   fs.copyFileSync(manifest, `${out}/manifest.json`);
   return out;
 }
@@ -46,10 +48,10 @@ function zip(dir, file) {
   return names.length;
 }
 
-fs.mkdirSync('dist', { recursive: true });
+fs.rmSync('dist', { recursive: true, force: true });
 for (const [target, manifest] of [['chrome', 'manifest.json'], ['firefox', 'manifest.firefox.json']]) {
   const out = stage(target, manifest);
-  const file = `dist/she-aint-allat-${target}-${version}.zip`;
+  const file = `dist/they-aint-allat-${target}-${version}.zip`;
   const n = zip(out, file);
   console.log(`${file}: ${n} files, ${(fs.statSync(file).size / 1024).toFixed(0)} KB`);
 }

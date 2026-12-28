@@ -1,27 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>she aint allat</title>
-<link rel="stylesheet" href="ui.css"><style>input[type=range]{padding:0}.steps{margin:12px 0 0}</style></head>
-<body><main>
-<h1 data-i18n="night"></h1>
-<p class="muted" data-i18n="night_help"></p>
-
-<section><h2 data-i18n="ns_title"></h2><ul class="steps" id="steps"></ul></section>
-
-<section><h2 data-i18n="snd_title"></h2>
-<div class="grid">
-<label><span data-i18n="snd_vol"></span><input id="vol" type="range" min="0.05" max="0.6" step="0.05" value="0.25"></label>
-<label><span data-i18n="snd_timer"></span><select id="tm"><option value="15" data-i18n="tm_15"></option><option value="30" selected data-i18n="tm_30"></option><option value="60" data-i18n="tm_60"></option></select></label>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Night mode · they aint allat</title>
+<link rel="stylesheet" href="ui.css"></head>
+<body><main id="main" tabindex="-1">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="pagehead">
+<div class="brand" role="img" aria-label="they aint allat">
+<img class="only-light" src="icons/lockup-light.svg" alt="" width="589" height="128">
+<img class="only-dark" src="icons/lockup-dark.svg" alt="" width="589" height="128">
 </div>
-<div class="row"><button class="primary" id="brown" data-i18n="snd_brown"></button><button id="rain" data-i18n="snd_rain"></button><button id="stop" data-i18n="snd_off"></button></div>
+<h1 data-i18n="night">Night mode</h1>
+<p class="lead" data-i18n="night_help">A quiet way to end the day. Nothing here is tracked.</p>
+</header>
+
+<section class="card"><h2 data-i18n="ns_title">Wind down</h2><ul class="steps" id="steps"></ul></section>
+
+<section class="card"><h2 data-i18n="snd_title">Sleep sounds</h2>
+<div class="grid">
+<label><span data-i18n="snd_vol">Volume</span><input id="vol" type="range" min="0.05" max="0.6" step="0.05" value="0.25"></label>
+<label><span data-i18n="snd_timer">Stop after</span><select id="tm"><option value="15" data-i18n="tm_15">15 minutes</option><option value="30" selected data-i18n="tm_30">30 minutes</option><option value="60" data-i18n="tm_60">1 hour</option></select></label>
+</div>
+<div class="row"><button class="primary" id="brown" data-i18n="snd_brown">Soft rumble</button><button id="rain" data-i18n="snd_rain">Rain</button><button id="stop" data-i18n="snd_off">Stop sound</button></div>
 <p id="snd" role="status" aria-live="polite"></p></section>
 
-<section><h2 data-i18n="tom_title"></h2>
-<form id="tf"><label><span data-i18n="tom_label"></span><input id="tom" maxlength="200" autocomplete="off" required></label>
-<div class="row"><button class="primary" data-i18n="save"></button><button type="button" id="clear" data-i18n="tom_clear"></button></div></form>
+<section class="card"><h2 data-i18n="tom_title">One small thing for tomorrow</h2>
+<form id="tf"><label><span data-i18n="tom_label">What is one small thing you want to do tomorrow?</span><input id="tom" maxlength="200" autocomplete="off" required></label>
+<div class="row"><button class="primary" data-i18n="save">Save</button><button type="button" id="clear" data-i18n="tom_clear">Clear</button></div></form>
 <p id="tstate" role="status" aria-live="polite"></p></section>
 
-<p><a href="options.html" data-i18n="settings"></a></p>
-<p><small class="muted" data-i18n="disclaimer"></small></p>
+<footer class="foot">
+<p><a href="options.html" data-i18n="settings">Settings</a></p>
+<p><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
+</footer>
 </main>
 <script src="i18n.js"></script><script src="lock.js"></script><script src="night.js"></script>
 </body></html>

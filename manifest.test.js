@@ -9,8 +9,10 @@ for (const k of ['manifest_version', 'name', 'version', 'permissions', 'optional
   assert.deepEqual(f[k], c[k], `${k} differs between manifests`);
 }
 assert.equal(c.background.service_worker, 'background.js');
+assert.equal(c.name, 'they aint allat');
 assert.deepEqual(f.background.scripts, ['rules.js', 'background.js'], 'Firefox has no importScripts, so rules.js must load first');
 assert(f.browser_specific_settings.gecko.id, 'Firefox needs an add-on id');
+assert(f.browser_specific_settings.gecko.id.startsWith('they-aint-allat@'), 'Firefox add-on id matches the new name');
 
 // Every file a manifest names exists.
 for (const p of [c.action.default_popup, c.options_ui.page, c.background.service_worker, ...f.background.scripts]) assert(fs.existsSync(p), `missing ${p}`);

@@ -48,5 +48,5 @@
 
   const api = { summarize, toCsv, isDetour, DAYS };
   if (typeof module !== 'undefined') module.exports = api;
-  else globalThis.SAA = Object.assign(globalThis.SAA || {}, { stats: api });
+  else globalThis.TAA = Object.assign(globalThis.TAA || {}, { stats: api });
 })();

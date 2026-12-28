@@ -1,4 +1,4 @@
-# she aint allat
+# they aint allat
 
 A browser extension that interrupts the urge to look up an ex. When your own browsing touches something on your own list, the page is covered by something you chose in advance: a picture that makes you laugh, a line that calms you, a reminder of why it ended.
 
@@ -57,6 +57,19 @@ Temporary add-ons are removed when Firefox closes. Before you publish it, change
 
 Open `demo/index.html`. It runs the same matcher and pop-up logic in a plain web page with no network and no storage. To host it, turn on GitHub Pages for the `main` branch root and open `/demo/`.
 
+## Brand and design
+
+- **Name:** they aint allat (formerly she aint allat). The rename keeps storage keys, the unpacked folder and the extension's local data exactly where they were.
+- **Mark:** the skeptical-eyes squircle in `icons/icon.svg`, with raster sizes in `icons/icon16|32|48|128.png` and the store icon in `store/store-icon-128.png`.
+- **Wordmark:** `icons/lockup-light.svg` and `icons/lockup-dark.svg` on pages, `icons/mono-dark.svg` and `icons/mono-white.svg` for single colour use.
+- **Colours:** mint gradient `#C9F7D8 → #5EE0C8`, ink `#10202B`. Both are defined once in `ui.css` and again in the overlay styles in `content.js`; light and dark themes both ship. The pop-up overlay, popup, settings, Insights, letters, reality check, night mode, support page and demo all use the same tokens.
+- **Type:** Poppins (400, 500, 600, 700) is bundled locally in `fonts/` under the SIL Open Font License (`fonts/OFL.txt`). No font is fetched from the network.
+- **Store art:** `store/promo-440x280.png` and `store/promo-440x280.svg`.
+
+### Updating from she aint allat
+
+Nothing needs to be re-entered. Load the folder in place and your triggers, pop-ups, events, letters, settings and app lock are all still there. On first start the extension renames its registered site watchers from `saa-*` to `taa-*` and keeps the granted site permissions. Exports made with the old name still import: Settings accepts both `they-aint-allat` and `she-aint-allat` files, and carries over the support region and your level 3 page. The Firefox add-on id changed to `they-aint-allat@example.com`; if you installed the old build as a temporary add-on, load it again after the rename.
+
 ## Insights
 
 The toolbar popup opens an Insights page: detours per day, when urges show up by hour and weekday, which sites they come from, and a one line comparison with last week. Wording is kind and never counts slips against you. Everything is a table you can read with a screen reader, and you can export a CSV.
@@ -95,11 +108,13 @@ The full policy is in [PRIVACY.md](PRIVACY.md).
 
 ## Development
 
-Plain JavaScript, no build step.
+Plain JavaScript, no build step to run the extension.
 
 ```
-node matcher.test.js && node rules.test.js && node stats.test.js && node manifest.test.js && node support.test.js && node lock.test.js && node background.test.js
+node matcher.test.js && node rules.test.js && node stats.test.js && node manifest.test.js && node support.test.js && node lock.test.js && node background.test.js && node i18n.test.js && node brand.test.js
 ```
+
+`brand.test.js` guards the rebrand: no old namespace or palette in shipped files, no remote assets, local fonts only.
 
 | File | Job |
 |---|---|
@@ -109,10 +124,11 @@ node matcher.test.js && node rules.test.js && node stats.test.js && node manifes
 | `letters.*` | Unsent letters page |
 | `stats.js` | Insights numbers and CSV export, no DOM |
 | `content.js` | Watches the page, draws the overlay |
-| `background.js` | Picks pool items, writes the event log |
+| `background.js` | Picks pool items, writes the event log, migrates old site watchers |
 | `options.*`, `popup.*` | Settings page and toolbar popup |
 | `manifest.firefox.json`, `build.js` | Firefox manifest and the script that builds `dist/chrome`, `dist/firefox` and the store zips |
-| `icons/`, `PRIVACY.md`, `store/` | Store icons, privacy policy, store listings and the publishing guide |
+| `ui.css`, `fonts/` | Design tokens, components and the bundled Poppins font (OFL) |
+| `icons/`, `PRIVACY.md`, `store/` | Brand icons and lockups, privacy policy, store listings and the publishing guide |
 | `support.*`, `resources.js` | Support page and its region data |
 | `lock.js`, `night.*` | App lock, night mode and sleep sounds |
 | `demo/` | Try-it page, no install |
@@ -120,8 +136,8 @@ node matcher.test.js && node rules.test.js && node stats.test.js && node manifes
 
 ## Status
 
-M1 plus pre-emptive blur, "Why did this fire?", delayed removal, Insights, unsent letters, reality check, a support page, snooze, level 3, night pool, night mode, app lock and a demo page. Not on any extension store yet.
+M1 plus pre-emptive blur, "Why did this fire?", delayed removal, Insights, unsent letters, reality check, a support page, snooze, level 3, night pool, night mode, app lock, a demo page and the they aint allat redesign. Not on any extension store yet.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT for the code, see [LICENSE](LICENSE). Poppins is under the SIL Open Font License, see `fonts/OFL.txt`.

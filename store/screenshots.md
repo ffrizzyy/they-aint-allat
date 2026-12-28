@@ -26,4 +26,4 @@ I could not take these for you, because they need a real browser. Here is exactl
 
 ## Optional
 
-- Small promo tile, 440x280, if you want a chance at being featured. Use the icon (`icons/icon.svg`) on the accent color with the name beside it.
+- Small promo tile, 440x280: already drawn in `store/promo-440x280.png` (source: `store/promo-440x280.svg`). It uses the skeptical-eyes icon on the mint gradient with the wordmark beside it.

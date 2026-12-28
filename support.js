@@ -1,9 +1,9 @@
-const { t } = SAA;
+const { t } = TAA;
 const $ = (id) => document.getElementById(id);
 const apply = () => document.querySelectorAll('[data-i18n]').forEach((e) => (e.textContent = t(e.dataset.i18n)));
-const { regions, order } = SAA.resources;
+const { regions, order } = TAA.resources;
 const link = (text, href, label, blank) => {
-  const a = Object.assign(document.createElement('a'), { className: 'btn', textContent: text, href });
+  const a = Object.assign(document.createElement('a'), { className: 'btn' + (blank ? '' : ' primary'), textContent: text, href });
   if (blank) { a.target = '_blank'; a.rel = 'noopener'; }
   a.setAttribute('aria-label', `${text}: ${label}`);
   return a;
@@ -14,8 +14,9 @@ function render(region) {
   const items = [...regions[region], ...regions.GLOBAL].filter((e) => !seen.has(e.name) && seen.add(e.name));
   $('list').replaceChildren(...items.map((e) => {
     const left = document.createElement('div');
+    left.className = 'sup-item';
     const name = Object.assign(document.createElement('strong'), { textContent: e.name });
-    const kind = Object.assign(document.createElement('small'), { className: 'muted', textContent: ' ' + t('sup_k_' + e.kind) });
+    const kind = Object.assign(document.createElement('small'), { className: 'muted', textContent: t('sup_k_' + e.kind) });
     left.append(name, kind);
     const row = document.createElement('div');
     row.className = 'row';
@@ -35,12 +36,13 @@ function updateLinks() {
 }
 
 (async () => {
-  const { settings = {} } = await chrome.storage.local.get('settings');
-  if (settings.locale) SAA.lang = settings.locale;
-  document.documentElement.lang = SAA.lang;
+  const { settings = {} } = await chrome.storage.local.get(['settings']);
+  if (settings.locale) TAA.lang = settings.locale;
+  document.documentElement.lang = TAA.lang;
+  document.title = `${t('support')} · ${t('title')}`;
   apply();
   $('region').replaceChildren(...order.map((r) => Object.assign(document.createElement('option'), { value: r, textContent: t('reg_' + r) })));
-  const region = settings.region && regions[settings.region] ? settings.region : SAA.lang === 'id' ? 'ID' : 'GLOBAL';
+  const region = settings.region && regions[settings.region] ? settings.region : TAA.lang === 'id' ? 'ID' : 'GLOBAL';
   $('region').value = region;
   render(region);
   $('region').onchange = async () => {

@@ -1,10 +1,12 @@
-# Privacy policy for she aint allat
+# Privacy policy for they aint allat
 
-Effective 16 October 2026. Applies to version 0.1.0 and later until replaced.
+Effective 16 October 2026, updated 29 December 2026 for the rename from she aint allat. Applies to version 0.2.0 and later until replaced.
 
 ## The short version
 
 Everything stays on your device. There is no account, no server, no analytics, no advertising and no tracking. The extension makes no network requests of its own. We cannot see your lists, your pop-ups, your letters or your browsing, because we never receive them.
+
+The rename from she aint allat to they aint allat changes nothing about what is stored or where. Your data stays in the same place on your device under the same keys, and the extension asks for no new permissions.
 
 ## What the extension stores
 

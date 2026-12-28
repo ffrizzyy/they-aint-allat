@@ -1,9 +1,9 @@
-const { t } = SAA;
-const { letterState, DELAYS, LETTERS_CAP } = SAA.rules;
+const { t } = TAA;
+const { letterState, DELAYS, LETTERS_CAP } = TAA.rules;
 const $ = (id) => document.getElementById(id);
 const apply = () => document.querySelectorAll('[data-i18n]').forEach((e) => (e.textContent = t(e.dataset.i18n)));
 const get = async () => (await chrome.storage.local.get('letters')).letters || [];
-const day = (ms) => new Intl.DateTimeFormat(SAA.lang, { dateStyle: 'medium' }).format(ms);
+const day = (ms) => new Intl.DateTimeFormat(TAA.lang, { dateStyle: 'medium' }).format(ms);
 const node = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text ?? '', className: cls || '' });
 
 // Letter text is only rendered once it is open. Nothing else (logs, badges, notifications) ever sees it.
@@ -17,10 +17,12 @@ async function render() {
       left.append(node('span', t('let_locked', day(l.unlockAt))), node('br'), node('small', label, 'muted'));
     } else {
       const d = document.createElement('details');
-      d.append(node('summary', t('let_open', day(l.unlockAt)) + ' ' + t('let_read')), node('p', l.body, 'letter'));
-      left.append(d);
+      const summary = node('summary', '');
+      summary.append(node('span', t('let_open', day(l.unlockAt))), node('span', t('let_read'), 'chip note'));
+      d.append(summary, node('p', l.body, 'letter'));
+      left.append(node('small', label, 'muted'), d);
     }
-    const shred = node('button', t('let_shred'));
+    const shred = node('button', t('let_shred'), 'danger');
     shred.setAttribute('aria-label', `${t('let_shred')}: ${label}`);
     shred.onclick = async () => {
       if (!confirm(t('let_shred_confirm'))) return;
@@ -31,7 +33,7 @@ async function render() {
     li.append(left, shred);
     return li;
   });
-  $('list').replaceChildren(...(rows.length ? rows : [node('li', t('let_empty'))]));
+  $('list').replaceChildren(...(rows.length ? rows : [node('li', t('let_empty'), 'empty')]));
 }
 
 $('lf').onsubmit = async (e) => {
@@ -50,8 +52,9 @@ $('lf').onsubmit = async (e) => {
 
 (async () => {
   const { settings } = await chrome.storage.local.get('settings');
-  if (settings && settings.locale) SAA.lang = settings.locale;
-  document.documentElement.lang = SAA.lang;
+  if (settings && settings.locale) TAA.lang = settings.locale;
+  document.documentElement.lang = TAA.lang;
+  document.title = `${t('letters')} · ${t('title')}`;
   apply();
   render();
 })();

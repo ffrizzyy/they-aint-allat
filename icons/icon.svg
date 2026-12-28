@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="she aint allat">
-  <rect width="128" height="128" rx="28" fill="#C2410C"/>
-  <rect x="37.1" y="34.5" width="19.2" height="58.9" rx="6.7" fill="#fff"/>
-  <rect x="71.7" y="34.5" width="19.2" height="58.9" rx="6.7" fill="#fff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="they aint allat"><linearGradient id="bg0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9F7D8"/><stop offset="1" stop-color="#5EE0C8"/></linearGradient><rect width="128" height="128" rx="34" fill="url(#bg0)"/><path d="M17 47Q36 42 55 48" fill="none" stroke="#10202B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 34Q93 12 112 31" fill="none" stroke="#10202B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="36" cy="80" rx="22" ry="24" fill="#fff" stroke="#10202B" stroke-width="5"/><ellipse cx="92" cy="80" rx="22" ry="24" fill="#fff" stroke="#10202B" stroke-width="5"/><circle cx="44" cy="82" r="13" fill="#10202B"/><circle cx="48.55" cy="77.45" r="3.9" fill="#fff"/><circle cx="100" cy="82" r="13" fill="#10202B"/><circle cx="104.55" cy="77.45" r="3.9" fill="#fff"/></svg>

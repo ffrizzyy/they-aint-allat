@@ -1,19 +1,19 @@
 // Try-it page (FR-23). Uses the same matcher as the extension. No network, no storage, nothing leaves this page.
-const M = SAA.matcher;
+const M = TAA.matcher;
 const $ = (id) => document.getElementById(id);
 const D = {
   en: {
-    title: 'Try she aint allat, no install', intro: 'This is a demo of the pop-up. Type a word from your list into the search box and see what happens. The real extension watches the sites you allow.',
+    title: 'Try they aint allat, no install', intro: 'This is a demo of the pop-up. Type a word from your list into the search box and see what happens. The real extension watches the sites you allow.',
     privacy: 'Nothing you type here leaves this page. No network, no storage, no analytics.', words: 'Words that should interrupt you (separate with commas)', level: 'What happens',
     lv0: 'Level 0: small nudge', lv1: 'Level 1: blur and card', lv2: 'Level 2: pause with timer (5 seconds here, 30 in the extension)', box: 'Pretend this is a search box', hint: 'Try typing: Alex',
-    disc: 'This is a self-help tool, not therapy or medical care.', lang: 'Language', back: 'Take me back', cont: 'Continue anyway', close: 'Close', wait: 'You can continue in {n}s', label: 'A pause you set up for yourself',
+    disc: 'This is a self-help tool, not therapy or medical care.', lang: 'Language', skip: 'Skip to content', back: 'Take me back', cont: 'Continue anyway', close: 'Close', wait: 'You can continue in {n}s', label: 'A pause you set up for yourself',
     lines: ['You set this pause up on purpose. Take one slow breath first.', 'You are allowed to close this tab.', 'Future you says thanks.']
   },
   id: {
-    title: 'Coba she aint allat, tanpa instal', intro: 'Ini demo pop-up-nya. Ketik kata dari daftarmu di kotak pencarian dan lihat yang terjadi. Ekstensi aslinya memantau situs yang kamu izinkan.',
+    title: 'Coba they aint allat, tanpa instal', intro: 'Ini demo pop-up-nya. Ketik kata dari daftarmu di kotak pencarian dan lihat yang terjadi. Ekstensi aslinya memantau situs yang kamu izinkan.',
     privacy: 'Yang kamu ketik di sini tidak keluar dari halaman ini. Tanpa jaringan, tanpa penyimpanan, tanpa analitik.', words: 'Kata yang harus menghentikanmu (pisahkan dengan koma)', level: 'Yang terjadi',
     lv0: 'Tingkat 0: colekan kecil', lv1: 'Tingkat 1: blur dan kartu', lv2: 'Tingkat 2: jeda dengan timer (5 detik di sini, 30 di ekstensi)', box: 'Anggap ini kotak pencarian', hint: 'Coba ketik: Alex',
-    disc: 'Ini alat bantu mandiri, bukan terapi atau perawatan medis.', lang: 'Bahasa', back: 'Bawa aku kembali', cont: 'Tetap lanjut', close: 'Tutup', wait: 'Kamu bisa lanjut dalam {n} dtk', label: 'Jeda yang kamu siapkan sendiri',
+    disc: 'Ini alat bantu mandiri, bukan terapi atau perawatan medis.', lang: 'Bahasa', skip: 'Lewati ke konten', back: 'Bawa aku kembali', cont: 'Tetap lanjut', close: 'Tutup', wait: 'Kamu bisa lanjut dalam {n} dtk', label: 'Jeda yang kamu siapkan sendiri',
     lines: ['Kamu menyiapkan jeda ini dengan sengaja. Tarik napas pelan dulu.', 'Kamu boleh menutup tab ini.', 'Dirimu di masa depan bilang terima kasih.']
   }
 };
@@ -22,8 +22,9 @@ const t = (k) => D[lang][k];
 
 function labels() {
   document.documentElement.lang = lang;
+  document.title = t('title') + ' · they aint allat';
   $('lang').value = lang;
-  const map = { 't-title': 'title', 't-intro': 'intro', 't-privacy': 'privacy', 'l-words': 'words', 'l-level': 'level', lv0: 'lv0', lv1: 'lv1', lv2: 'lv2', 'l-box': 'box', 't-hint': 'hint', 't-disc': 'disc', 'l-lang': 'lang' };
+  const map = { 't-title': 'title', 't-intro': 'intro', 't-privacy': 'privacy', 'l-words': 'words', 'l-level': 'level', lv0: 'lv0', lv1: 'lv1', lv2: 'lv2', 'l-box': 'box', 't-hint': 'hint', 't-disc': 'disc', 'l-lang': 'lang', 't-skip': 'skip' };
   for (const [id, key] of Object.entries(map)) $(id).textContent = t(key);
 }
 
@@ -37,7 +38,9 @@ function show(level) {
   const back = el('button', { className: 'primary', textContent: level === 0 ? t('close') : t('back') });
   const cont = level === 0 ? null : el('button', { textContent: t('cont'), disabled: level === 2 });
   const timer = level === 2 ? el('p', { className: 'timer', textContent: t('wait').replace('{n}', 5) }) : null;
-  const card = el('div', { className: 'card' }, el('div', { className: 'demo-tile', textContent: text }), ...(timer ? [timer] : []), el('div', { className: 'row' }, back, ...(cont ? [cont] : [])));
+  const head = level > 0 ? el('div', { className: 'top' }, el('img', { src: '../icons/icon.svg', alt: '', width: 26, height: 26 }), el('span', { textContent: t('label') })) : null;
+  if (head) head.setAttribute('aria-hidden', 'true');
+  const card = el('div', { className: 'card' }, ...(head ? [head] : []), el('div', { className: 'demo-tile', textContent: text }), ...(timer ? [timer] : []), el('div', { className: 'row' }, back, ...(cont ? [cont] : [])));
   const wrap = el('div', { className: 'demo-overlay lv' + level }, card);
   wrap.setAttribute('role', level === 0 ? 'status' : 'alertdialog');
   wrap.setAttribute('aria-label', t('label'));

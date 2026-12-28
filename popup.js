@@ -1,13 +1,15 @@
-const { t } = SAA;
+const { t } = TAA;
 const $ = (id) => document.getElementById(id);
 const apply = () => document.querySelectorAll('[data-i18n]').forEach((e) => (e.textContent = t(e.dataset.i18n)));
 
-const { SNOOZE_MINUTES, tomorrowDue } = SAA.rules;
+const { SNOOZE_MINUTES, tomorrowDue } = TAA.rules;
 const open = (page) => chrome.tabs.create({ url: chrome.runtime.getURL(page) });
 
 async function init() {
   const { settings = {}, tomorrow } = await chrome.storage.local.get(['settings', 'tomorrow']);
-  if (settings.locale) SAA.lang = settings.locale;
+  if (settings.locale) TAA.lang = settings.locale;
+  document.documentElement.lang = TAA.lang;
+  document.title = t('title');
   apply();
   renderSnooze(settings);
   // FR-14: the small thing you wrote last night comes back today
@@ -21,7 +23,7 @@ $('todayDone').onclick = async () => { await chrome.storage.local.remove('tomorr
 // FR-08: snooze waits 5 seconds first. Resuming has no wait, because turning protection back on is always safe.
 function renderSnooze(settings) {
   const until = settings.snoozeUntil || 0, on = until > Date.now();
-  $('snzState').textContent = on ? t('snoozed_until', new Date(until).toLocaleTimeString(SAA.lang, { hour: '2-digit', minute: '2-digit' })) : '';
+  $('snzState').textContent = on ? t('snoozed_until', new Date(until).toLocaleTimeString(TAA.lang, { hour: '2-digit', minute: '2-digit' })) : '';
   $('resume').hidden = !on;
 }
 $('snzGo').onclick = () => {
@@ -53,8 +55,6 @@ init();
 function tile(item) {
   const d = document.createElement('div');
   d.className = 'tile';
-  d.style.background = '#FFD43B';
-  d.style.color = '#2B2200';
   if (item && item.type === 'image') {
     const i = document.createElement('img');
     i.src = item.value;
@@ -81,8 +81,7 @@ $('urge').onclick = async () => $('shown').replaceChildren(tile(await chrome.run
 $('looked').onclick = async () => {
   await chrome.runtime.sendMessage({ type: 'manual', response: 'looked' });
   const d = document.createElement('div');
-  d.className = 'tile';
-  d.style.background = 'var(--surface-2)';
+  d.className = 'tile soft';
   d.textContent = t('looked_ok');
   $('shown').replaceChildren(d);
 };

@@ -1,4 +1,4 @@
-const { t } = SAA;
+const { t } = TAA;
 const $ = (id) => document.getElementById(id);
 const apply = () => document.querySelectorAll('[data-i18n]').forEach((e) => (e.textContent = t(e.dataset.i18n)));
 
@@ -58,8 +58,9 @@ $('clear').onclick = async () => { await chrome.storage.local.remove('tomorrow')
 
 (async () => {
   const { settings = {} } = await chrome.storage.local.get('settings');
-  if (settings.locale) SAA.lang = settings.locale;
-  document.documentElement.lang = SAA.lang;
+  if (settings.locale) TAA.lang = settings.locale;
+  document.documentElement.lang = TAA.lang;
+  document.title = `${t('night')} · ${t('title')}`;
   apply();
   // Wind-down steps. Ticks are not saved: this is a gentle list, not a tracker.
   $('steps').replaceChildren(...[1, 2, 3, 4, 5].map((n) => {

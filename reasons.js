@@ -1,5 +1,5 @@
-const { t } = SAA;
-const { move, REASONS_CAP } = SAA.rules;
+const { t } = TAA;
+const { move, REASONS_CAP } = TAA.rules;
 const $ = (id) => document.getElementById(id);
 const apply = () => document.querySelectorAll('[data-i18n]').forEach((e) => (e.textContent = t(e.dataset.i18n)));
 const get = async () => (await chrome.storage.local.get('reasons')).reasons || [];
@@ -8,7 +8,8 @@ const save = async (reasons) => { await chrome.storage.local.set({ reasons }); r
 async function render() {
   const list = await get();
   const rows = list.map((r, i) => {
-    const text = Object.assign(document.createElement('p'), { textContent: r.text });
+    const text = Object.assign(document.createElement('p'), { textContent: r.text, className: 'item' });
+    text.style.margin = '0 0 4px';
     const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: r.inPool });
     cb.onchange = async () => save((await get()).map((x) => (x.id === r.id ? { ...x, inPool: cb.checked } : x)));
     const check = document.createElement('label');
@@ -33,7 +34,7 @@ async function render() {
     li.append(left, row);
     return li;
   });
-  $('list').replaceChildren(...(rows.length ? rows : [Object.assign(document.createElement('li'), { textContent: t('rea_empty') })]));
+  $('list').replaceChildren(...(rows.length ? rows : [Object.assign(document.createElement('li'), { textContent: t('rea_empty'), className: 'empty' })]));
 }
 
 $('rf').onsubmit = async (e) => {
@@ -50,8 +51,9 @@ $('rf').onsubmit = async (e) => {
 
 (async () => {
   const { settings } = await chrome.storage.local.get('settings');
-  if (settings && settings.locale) SAA.lang = settings.locale;
-  document.documentElement.lang = SAA.lang;
+  if (settings && settings.locale) TAA.lang = settings.locale;
+  document.documentElement.lang = TAA.lang;
+  document.title = `${t('reasons')} · ${t('title')}`;
   apply();
   render();
 })();

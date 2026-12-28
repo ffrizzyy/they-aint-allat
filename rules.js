@@ -68,8 +68,12 @@
   const canRemoveNow = (t, now) => now - (t.createdAt || 0) < GRACE;
 
   // Import is a trust boundary: validate and cap everything. Returns null for a file that is not ours.
+  // Accepts exports made before the rename (app: 'she-aint-allat') so old backups still import.
+  const APP_IDS = ['they-aint-allat', 'she-aint-allat'];
+  const REGIONS = ['ID', 'US', 'UK', 'GLOBAL'];
   function clean(o) {
-    if (!o || typeof o !== 'object' || o.app !== 'she-aint-allat') return null;
+    if (!o || typeof o !== 'object' || !APP_IDS.includes(o.app)) return null;
+    const s = o.settings && typeof o.settings === 'object' ? o.settings : {};
     return {
       triggers: arr(o.triggers).filter((x) => x && typeof x.value === 'string' && x.value.trim()).slice(0, 500).map((x) => ({
         id: str(x.id, 64) || uid(), kind: KINDS.includes(x.kind) ? x.kind : 'text', value: str(x.value, 200),
@@ -83,11 +87,13 @@
         id: str(x.id, 64) || uid(), body: str(x.body, LETTER_MAX), createdAt: +x.createdAt || Date.now(), unlockAt: +x.unlockAt })),
       reasons: arr(o.reasons).filter((x) => x && typeof x.text === 'string' && x.text.trim()).slice(0, REASONS_CAP).map((x) => ({
         id: str(x.id, 64) || uid(), text: str(x.text, REASON_MAX), inPool: !!x.inPool })),
-      locale: o.settings && o.settings.locale === 'id' ? 'id' : 'en'
+      locale: s.locale === 'id' ? 'id' : 'en',
+      region: REGIONS.includes(s.region) ? s.region : null,
+      redirectUrl: validRedirect(s.redirectUrl || '')
     };
   }
 
-  const api = { level, clean, removalState, canRemoveNow, letterState, withReasons, move, isNight, poolFor, choose, validRedirect, tomorrowDue, SNOOZE_MINUTES, REASON_MAX, REASONS_CAP, WINDOW, DELAY, GRACE, DELAYS, LETTER_MAX, LETTERS_CAP };
+  const api = { level, clean, APP_IDS, REGIONS, removalState, canRemoveNow, letterState, withReasons, move, isNight, poolFor, choose, validRedirect, tomorrowDue, SNOOZE_MINUTES, REASON_MAX, REASONS_CAP, WINDOW, DELAY, GRACE, DELAYS, LETTER_MAX, LETTERS_CAP };
   if (typeof module !== 'undefined') module.exports = api;
-  else globalThis.SAA = Object.assign(globalThis.SAA || {}, { rules: api });
+  else globalThis.TAA = Object.assign(globalThis.TAA || {}, { rules: api });
 })();

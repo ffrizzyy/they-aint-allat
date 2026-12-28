@@ -2,9 +2,9 @@
 // Matches the user's own browsing against the user's own list, in memory. Never stores page content.
 // shortcut: hidden nodes are scanned too, top frame only (spec S7 cross-origin frames deferred).
 (() => {
-  if (window.__saa) return;
-  window.__saa = true;
-  const { matcher: M, t } = SAA;
+  if (window.__taa) return;
+  window.__taa = true;
+  const { matcher: M, t } = TAA;
 
   if (M.isSafeHost(location.hostname)) return; // SAF-01
 
@@ -24,7 +24,7 @@
     m = M.build(s.triggers || []);
     trigs = new Map((s.triggers || []).map((x) => [x.id, x]));
     snoozeUntil = (s.settings && s.settings.snoozeUntil) || 0;
-    if (s.settings && s.settings.locale) SAA.lang = s.settings.locale;
+    if (s.settings && s.settings.locale) TAA.lang = s.settings.locale;
     seen = new WeakSet();
   }
 
@@ -157,37 +157,80 @@
   // Overlay: closed shadow root, constructable stylesheet (page CSP cannot block it).
   const CSS = `
   *{box-sizing:border-box}
-  .wrap{--bg:#EDF2F6;--surface:#F6F9FB;--fg:#16212C;--muted:#566878;--line:#CFD9E2;--accent:#C2410C;--on:#fff;
+  .wrap{--surface:#FFFFFF;--fg:#10202B;--muted:#4C6370;--line:#CFE9DD;--line-strong:#3E9480;--accent:#10202B;--accent-hover:#1E3B4A;--on:#C9F7D8;--focus:#0B7A6B;
     font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg)}
-  @media (prefers-color-scheme:dark){.wrap{--bg:#0E161E;--surface:#16212C;--fg:#E9F0F6;--muted:#9AAEBF;--line:#2A3947;--accent:#FF8A4C;--on:#1A0B02}}
+  @media (prefers-color-scheme:dark){.wrap{--surface:#112530;--fg:#E9F7F2;--muted:#9FBDC2;--line:#23414F;--line-strong:#4E7D90;--accent:#5EE0C8;--accent-hover:#8BEDDC;--on:#10202B;--focus:#7FE9D2}}
   .lv1,.lv2{position:fixed;inset:0;display:grid;place-items:center;padding:16px}
-  .lv1{background:rgb(14 22 30/.45);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-  .lv2{background:var(--bg)}
+  .lv1{background:rgb(11 23 32/.45);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1)}
+  .lv2{background:#F2FAF6}
+  @media (prefers-color-scheme:dark){.lv2{background:#0B1720}}
   .lv0{width:min(360px,calc(100vw - 32px))}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:20px;width:min(480px,100%);
-    box-shadow:0 24px 60px rgb(8 14 20/.35);animation:in 320ms cubic-bezier(.16,1,.3,1)}
-  .tile{border-radius:16px;padding:20px;margin-bottom:16px;display:grid;place-items:center;text-align:center;min-height:96px;font-size:1.125rem;line-height:1.6}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px;width:min(460px,100%);
+    box-shadow:0 24px 64px rgb(8 14 20/.4);animation:in 300ms cubic-bezier(.16,1,.3,1)}
+  .top{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:.8rem;font-weight:600;letter-spacing:.01em}
+  .top svg{flex:none;display:block}
+  .tile{border-radius:16px;padding:20px;margin-bottom:14px;display:grid;place-items:center;text-align:center;min-height:96px;font-size:1.125rem;line-height:1.6}
   .tile img{max-width:100%;max-height:50vh;border-radius:12px;display:block}
   .tile p{margin:0;overflow-wrap:anywhere}
   .tile small{display:block;font-size:.8rem;opacity:.8;margin-bottom:6px}
   .timer{margin:0 0 12px;color:var(--muted);font-size:.875rem;text-align:center}
+  .timer:empty{display:none}
   .row{display:flex;gap:8px;flex-wrap:wrap}
-  button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--fg);flex:1}
+  button{font:inherit;font-weight:600;min-height:46px;padding:0 16px;border-radius:14px;cursor:pointer;border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);flex:1;
+    transition:background-color .15s,border-color .15s,transform .12s}
+  button:hover{background:rgba(127,127,127,.12)}
+  button:active:not(:disabled){transform:translateY(1px)}
   button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+  button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
   button:disabled{opacity:.5;cursor:not-allowed}
-  button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-  button.link{display:block;flex:none;margin:8px auto 0;border:0;text-decoration:underline;color:var(--muted)}
-  .why{margin:8px 0 0;color:var(--muted);font-size:.875rem;text-align:center;overflow-wrap:anywhere}
-  @keyframes in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+  button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  button.link{display:block;flex:none;margin:8px auto 0;min-height:40px;padding:0 10px;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-weight:500;font-size:.875rem}
+  button.link:hover{color:var(--fg)}
+  .why{margin:6px 0 0;color:var(--muted);font-size:.875rem;text-align:center;overflow-wrap:anywhere}
+  .why:empty{display:none}
+  @keyframes in{from{opacity:0;transform:scale(.94) translateY(6px)}to{opacity:1;transform:none}}
   @keyframes fade{from{opacity:0}to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){.card{animation:fade 120ms linear}}`;
+  @media (prefers-reduced-motion:reduce){.card{animation:fade 120ms linear}button{transition:none}}`;
   // Firefox content scripts cannot always hand a constructed sheet to the page's shadow root, so fall back to a <style> element.
   let sheet = null;
   try { sheet = new CSSStyleSheet(); sheet.replaceSync(CSS); } catch { sheet = null; }
   function style(root) {
     try { if (!sheet) throw new Error('no sheet'); root.adoptedStyleSheets = [sheet]; } catch { root.append(el('style', { textContent: CSS })); }
   }
-  const PASTEL = [['#FFD43B', '#2B2200'], ['#74C0FC', '#0B2540'], ['#B2F2BB', '#0B2E13'], ['#FFA8C5', '#3A0A1E'], ['#D0BFFF', '#20123F']];
+  const PASTEL = [['#C9F7D8', '#10202B'], ['#CDEBFF', '#0E2A3F'], ['#FFF1BD', '#2E2500'], ['#FFD7E3', '#3A0A1E'], ['#E6DDFF', '#20123F']];
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  let markSeq = 0;
+  // Inline squircle mark (same drawing as icons/icon.svg) so the overlay never needs an image URL.
+  function mark(size) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    for (const [k, v] of [['viewBox', '0 0 128 128'], ['width', size], ['height', size], ['aria-hidden', 'true']]) svg.setAttribute(k, v);
+    const id = 'taa-m' + (++markSeq);
+    const grad = document.createElementNS(SVG_NS, 'linearGradient');
+    for (const [k, v] of [['id', id], ['x1', '0'], ['y1', '0'], ['x2', '1'], ['y2', '1']]) grad.setAttribute(k, v);
+    for (const [o, c] of [['0', '#C9F7D8'], ['1', '#5EE0C8']]) {
+      const s = document.createElementNS(SVG_NS, 'stop');
+      s.setAttribute('stop-color', c);
+      if (o === '1') s.setAttribute('offset', o);
+      grad.append(s);
+    }
+    const defs = document.createElementNS(SVG_NS, 'defs');
+    defs.append(grad);
+    svg.append(defs);
+    const shape = (tag, attrs) => {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      svg.append(n);
+    };
+    shape('rect', { width: 128, height: 128, rx: 34, fill: `url(#${id})` });
+    for (const d of ['M17 47Q36 42 55 48', 'M72 34Q93 12 112 31']) shape('path', { d, fill: 'none', stroke: '#10202B', 'stroke-width': 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    for (const cx of [36, 92]) shape('ellipse', { cx, cy: 80, rx: 22, ry: 24, fill: '#fff', stroke: '#10202B', 'stroke-width': 5 });
+    for (const [cx, hx] of [[44, 48.55], [100, 104.55]]) {
+      shape('circle', { cx, cy: 82, r: 13, fill: '#10202B' });
+      shape('circle', { cx: hx, cy: 77.45, r: 3.9, fill: '#fff' });
+    }
+    return svg;
+  }
 
   function el(tag, props, ...kids) {
     const e = Object.assign(document.createElement(tag), props);
@@ -231,7 +274,9 @@
       whyText.textContent = open ? '' : t('why_text', (trigs.get(id) || {}).value || '', t('sig_' + signal));
     };
     const help = el('button', { className: 'link', textContent: t('support'), onclick: () => send({ type: 'support' }) });
-    const card = el('div', { className: 'card' }, tile, ...(timer ? [timer] : []), el('div', { className: 'row' }, back, ...(cont ? [cont] : [])), ...(level > 0 ? [why, whyText, help] : []));
+    const head = level > 0 ? el('div', { className: 'top' }, mark(26), el('span', { textContent: t('label') })) : null;
+    if (head) head.setAttribute('aria-hidden', 'true');
+    const card = el('div', { className: 'card' }, ...(head ? [head] : []), tile, ...(timer ? [timer] : []), el('div', { className: 'row' }, back, ...(cont ? [cont] : [])), ...(level > 0 ? [why, whyText, help] : []));
     const wrap = el('div', { className: 'wrap lv' + level }, card);
     wrap.setAttribute('role', level === 0 ? 'status' : 'alertdialog');
     wrap.setAttribute('aria-label', t('label'));

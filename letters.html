@@ -1,19 +1,34 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>she aint allat</title>
-<link rel="stylesheet" href="ui.css">
-<style>textarea{min-height:200px;resize:vertical}.letter{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}li{align-items:flex-start}li>div:first-child{flex:1;min-width:0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}</style></head>
-<body><main>
-<h1 data-i18n="letters"></h1>
-<p class="muted" data-i18n="let_help"></p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unsent letters · they aint allat</title>
+<link rel="stylesheet" href="ui.css"></head>
+<body><main id="main" tabindex="-1">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="pagehead">
+<div class="brand" role="img" aria-label="they aint allat">
+<img class="only-light" src="icons/lockup-light.svg" alt="" width="589" height="128">
+<img class="only-dark" src="icons/lockup-dark.svg" alt="" width="589" height="128">
+</div>
+<h1 data-i18n="letters">Unsent letters</h1>
+<p class="lead" data-i18n="let_help">Write what you want to say. You do not have to send it. A locked letter stays hidden from you until the date you pick.</p>
+</header>
+
+<section class="card">
 <form id="lf">
-<label><span data-i18n="let_body"></span><textarea id="body" required maxlength="20000"></textarea></label>
-<label><span data-i18n="let_delay"></span><select id="delay"><option value="1" data-i18n="d_1"></option><option value="3" data-i18n="d_3"></option><option value="7" selected data-i18n="d_7"></option><option value="30" data-i18n="d_30"></option></select></label>
-<button class="primary" data-i18n="let_lock"></button>
+<label><span data-i18n="let_body">Your letter</span><textarea id="body" class="long" required maxlength="20000"></textarea></label>
+<div class="inline">
+<label><span data-i18n="let_delay">Hide it for</span><select id="delay"><option value="1" data-i18n="d_1">1 day</option><option value="3" data-i18n="d_3">3 days</option><option value="7" selected data-i18n="d_7">7 days</option><option value="30" data-i18n="d_30">30 days</option></select></label>
+<button class="primary" data-i18n="let_lock">Lock this letter</button>
+</div>
 </form>
 <p id="msg" role="status" aria-live="polite"></p>
-<ul id="list"></ul>
-<p><a href="options.html" data-i18n="settings"></a></p>
-<p><small class="muted" data-i18n="disclaimer"></small></p>
+</section>
+
+<ul id="list" class="list-card items-top"></ul>
+
+<footer class="foot">
+<p><a href="options.html" data-i18n="settings">Settings</a></p>
+<p><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
+</footer>
 </main>
 <script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="letters.js"></script>
 </body></html>

@@ -13,11 +13,20 @@ assert.equal(level(1, [now - 40 * min, now - 50 * min], now), 1, 'old fires do n
 assert.equal(level(undefined, [], now), 1, 'default level');
 
 // Import validation
-const ok = { app: 'she-aint-allat', triggers: [], pool: [], events: [], settings: {} };
+const ok = { app: 'they-aint-allat', triggers: [], pool: [], events: [], settings: {} };
+assert(clean({ ...ok, app: 'she-aint-allat' }), 'exports from before the rename still import');
 assert.equal(clean(null), null);
 assert.equal(clean({ ...ok, app: 'other' }), null);
 assert.equal(clean([]), null);
-let c = clean({ ...ok, triggers: [{ value: 'Mira', kind: 'bogus', sensitivity: 'x', level: 9 }, { value: '  ' }, null, { value: 5 }] });
+// Old export settings survive: region and redirect page come through validated
+let c = clean({ ...ok, settings: { region: 'ID', redirectUrl: 'https://example.com/me' } });
+assert.equal(c.region, 'ID');
+assert.equal(c.redirectUrl, 'https://example.com/me');
+c = clean({ ...ok, settings: { region: 'XX', redirectUrl: 'http://evil.example' } });
+assert.equal(c.region, null);
+assert.equal(c.redirectUrl, null);
+assert.equal(clean({ ...ok, settings: { region: 'GLOBAL' } }).region, 'GLOBAL');
+c = clean({ ...ok, triggers: [{ value: 'Mira', kind: 'bogus', sensitivity: 'x', level: 9 }, { value: '  ' }, null, { value: 5 }] });
 assert.equal(c.triggers.length, 1);
 assert.deepEqual([c.triggers[0].kind, c.triggers[0].sensitivity, c.triggers[0].level], ['text', 'normal', 1]);
 c = clean({ ...ok, triggers: [{ value: 'x'.repeat(999) }] });

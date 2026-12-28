@@ -1,15 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>she aint allat</title>
-<link rel="stylesheet" href="ui.css">
-<style>li{align-items:flex-start}li>div:first-child{flex:1;min-width:0}li p{margin:0 0 8px;overflow-wrap:anywhere}.check{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:400;margin:0}.check input{width:24px;min-height:24px}</style></head>
-<body><main>
-<h1 data-i18n="reasons"></h1>
-<p class="muted" data-i18n="rea_help"></p>
-<form id="rf"><label><span data-i18n="rea_new"></span><input id="text" required maxlength="300" autocomplete="off"></label><button class="primary" data-i18n="add"></button></form>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reality check · they aint allat</title>
+<link rel="stylesheet" href="ui.css"></head>
+<body><main id="main" tabindex="-1">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="pagehead">
+<div class="brand" role="img" aria-label="they aint allat">
+<img class="only-light" src="icons/lockup-light.svg" alt="" width="589" height="128">
+<img class="only-dark" src="icons/lockup-dark.svg" alt="" width="589" height="128">
+</div>
+<h1 data-i18n="reasons">Reality check</h1>
+<p class="lead" data-i18n="rea_help">Write the reasons it ended in your own words. Choose which ones may appear in pop-ups.</p>
+</header>
+
+<section class="card">
+<form id="rf">
+<label><span data-i18n="rea_new">A reason it ended</span><input id="text" required maxlength="300" autocomplete="off"></label>
+<button class="primary" data-i18n="add">Add</button>
+</form>
 <p id="msg" role="status" aria-live="polite"></p>
-<ol id="list"></ol>
-<p><a href="options.html" data-i18n="settings"></a></p>
-<p><small class="muted" data-i18n="disclaimer"></small></p>
+</section>
+
+<ol id="list" class="list-card items-top"></ol>
+
+<footer class="foot">
+<p><a href="options.html" data-i18n="settings">Settings</a></p>
+<p><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
+</footer>
 </main>
 <script src="i18n.js"></script><script src="lock.js"></script><script src="rules.js"></script><script src="reasons.js"></script>
 </body></html>

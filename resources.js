@@ -23,5 +23,5 @@
   };
   const api = { regions, order: ['ID', 'US', 'UK', 'GLOBAL'] };
   if (typeof module !== 'undefined') module.exports = api;
-  else globalThis.SAA = Object.assign(globalThis.SAA || {}, { resources: api });
+  else globalThis.TAA = Object.assign(globalThis.TAA || {}, { resources: api });
 })();

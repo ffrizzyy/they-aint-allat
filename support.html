@@ -1,20 +1,33 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>she aint allat</title>
-<link rel="stylesheet" href="ui.css">
-<style>li{align-items:flex-start}li>div:first-child{flex:1;min-width:0}textarea{min-height:120px;resize:vertical}</style></head>
-<body><main>
-<h1 data-i18n="support"></h1>
-<p data-i18n="sup_intro"></p>
-<label><span data-i18n="sup_region"></span><select id="region"></select></label>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support · they aint allat</title>
+<link rel="stylesheet" href="ui.css"></head>
+<body><main id="main" tabindex="-1">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="pagehead">
+<div class="brand" role="img" aria-label="they aint allat">
+<img class="only-light" src="icons/lockup-light.svg" alt="" width="589" height="128">
+<img class="only-dark" src="icons/lockup-dark.svg" alt="" width="589" height="128">
+</div>
+<h1 data-i18n="support">Need support?</h1>
+<p class="lead" data-i18n="sup_intro">You do not have to carry this alone. If you are in danger or thinking about hurting yourself, contact emergency services now.</p>
+</header>
+
+<section class="card">
+<label><span data-i18n="sup_region">Where are you?</span><select id="region"></select></label>
 <ul id="list"></ul>
-<p class="muted" data-i18n="sup_numbers"></p>
-<section><h2 data-i18n="sup_msg_title"></h2><p class="muted" data-i18n="sup_msg_help"></p>
-<label><span data-i18n="sup_msg_label"></span><textarea id="msg" maxlength="500"></textarea></label>
-<div class="row"><button id="copy" class="primary" data-i18n="sup_copy"></button>
-<a class="btn" id="wa" target="_blank" rel="noopener" data-i18n="sup_wa"></a><a class="btn" id="sms" data-i18n="sup_sms"></a></div>
+<p class="muted"><small data-i18n="sup_numbers">Numbers can change. If a call does not connect, check the website.</small></p>
+</section>
+
+<section class="card support-msg"><h2 data-i18n="sup_msg_title">Message someone you trust</h2><p class="muted" data-i18n="sup_msg_help">This only sends what is written here. Nothing about your browsing is added.</p>
+<label><span data-i18n="sup_msg_label">Your message</span><textarea id="msg" maxlength="500"></textarea></label>
+<div class="row"><button id="copy" class="primary" data-i18n="sup_copy">Copy message</button>
+<a class="btn" id="wa" target="_blank" rel="noopener" data-i18n="sup_wa">Open WhatsApp</a><a class="btn" id="sms" data-i18n="sup_sms">Text message</a></div>
 <p id="status" role="status" aria-live="polite"></p></section>
-<p><a href="options.html" data-i18n="settings"></a></p>
-<p><small class="muted" data-i18n="disclaimer"></small></p>
+
+<footer class="foot">
+<p><a href="options.html" data-i18n="settings">Settings</a></p>
+<p><small class="muted" data-i18n="disclaimer">This is a self-help tool, not therapy or medical care.</small></p>
+</footer>
 </main>
 <script src="i18n.js"></script><script src="resources.js"></script><script src="support.js"></script>
 </body></html>

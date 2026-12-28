@@ -10,15 +10,31 @@ const area = (o) => ({
   clear: async () => { for (const k of Object.keys(o)) delete o[k]; }
 });
 let listener = null;
-const created = [], badges = [];
+const created = [], badges = [], badgeBg = [], badgeFg = [];
+// Leftovers from the old brand (`saa-*`) must become `taa-*` without losing matches/js.
+const scripts = [
+  { id: 'saa-old.example', matches: ['*://old.example/*', '*://*.old.example/*'], js: ['matcher.js', 'i18n.js', 'content.js'], runAt: 'document_idle', persistAcrossSessions: true },
+  { id: 'saa-dup.example', matches: ['*://dup.example/*'], js: ['matcher.js', 'i18n.js', 'content.js'] },
+  { id: 'taa-dup.example', matches: ['*://dup.example/*'], js: ['matcher.js', 'i18n.js', 'content.js'], runAt: 'document_idle', persistAcrossSessions: true }
+];
+const installed = [];
 global.chrome = {
   storage: { local: area(store.local), session: area(store.session) },
-  runtime: { onMessage: { addListener: (f) => (listener = f) }, getURL: (p) => 'chrome-extension://x/' + p },
+  runtime: { onMessage: { addListener: (f) => (listener = f) }, getURL: (p) => 'chrome-extension://x/' + p, onInstalled: { addListener: (f) => installed.push(f) } },
   webNavigation: { onHistoryStateUpdated: { addListener() {} } },
   tabs: { sendMessage: async () => {}, create: async (o) => { created.push(o); } },
-  action: { setBadgeText: async (o) => { badges.push(o); }, setBadgeBackgroundColor: async () => {} }
+  action: {
+    setBadgeText: async (o) => { badges.push(o); },
+    setBadgeBackgroundColor: async (o) => { badgeBg.push(o); },
+    setBadgeTextColor: async (o) => { badgeFg.push(o); }
+  },
+  scripting: {
+    getRegisteredContentScripts: async () => structuredClone(scripts),
+    registerContentScripts: async (arr) => { scripts.push(...structuredClone(arr)); },
+    unregisterContentScripts: async ({ ids }) => { for (let i = scripts.length - 1; i >= 0; i--) if (ids.includes(scripts[i].id)) scripts.splice(i, 1); }
+  }
 };
-global.SAA = { rules: require('./rules.js') };
+global.TAA = { rules: require('./rules.js') };
 require('./background.js');
 
 const send = (msg, tab = 1) => new Promise((r) => listener(msg, { tab: { id: tab } }, r));
@@ -26,6 +42,17 @@ const reset = () => { for (const a of [store.local, store.session]) for (const k
 const trig = (o = {}) => ({ id: 't1', kind: 'name', value: 'x', sensitivity: 'normal', level: 1, ...o });
 
 (async () => {
+  // legacy registered scripts are renamed once, no duplicates
+  await new Promise((r) => setImmediate(r));
+  assert.deepEqual(scripts.map((s) => s.id).sort(), ['taa-dup.example', 'taa-old.example']);
+  const moved = scripts.find((s) => s.id === 'taa-old.example');
+  assert.deepEqual(moved.matches, ['*://old.example/*', '*://*.old.example/*']);
+  assert.deepEqual(moved.js, ['matcher.js', 'i18n.js', 'content.js']);
+  assert.equal(moved.persistAcrossSessions, true);
+  await installed[0]();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(scripts.filter((s) => s.id === 'taa-dup.example').length, 1, 're-running migration is harmless');
+
   // unknown trigger
   reset();
   assert.equal(await send({ type: 'hit', triggerId: 'nope', domain: 'a.com' }), null);
@@ -117,5 +144,11 @@ const trig = (o = {}) => ({ id: 't1', kind: 'name', value: 'x', sensitivity: 'no
   assert.deepEqual(created, [{ url: 'chrome-extension://x/support.html' }]);
   await send({ type: 'badge', state: 'err' }, 5);
   assert.deepEqual(badges.pop(), { tabId: 5, text: '!' });
+  assert.deepEqual(badgeBg.pop(), { tabId: 5, color: '#B42318' });
+  assert.deepEqual(badgeFg.pop(), { tabId: 5, color: '#FFFFFF' });
+  await send({ type: 'badge', state: 'ok' }, 5);
+  assert.deepEqual(badges.pop(), { tabId: 5, text: '•' });
+  assert.deepEqual(badgeBg.pop(), { tabId: 5, color: '#5EE0C8' });
+  assert.deepEqual(badgeFg.pop(), { tabId: 5, color: '#10202B' });
   console.log('background ok');
 })().catch((e) => { console.error(e); process.exit(1); });

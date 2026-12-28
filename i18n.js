@@ -5,7 +5,12 @@
       pic: 'A picture you chose', back: 'Take me back', cont: 'Continue anyway', close: 'Close', wait: 'You can continue in {n}s',
       label: 'A pause you set up for yourself', fallback: 'You set this pause up on purpose. Take one slow breath first.',
       urge: "I'm about to look", looked: 'I looked anyway', looked_ok: 'Noted. No streaks, no scoreboard. Be kind to yourself.',
-      support: 'Need support?', settings: 'Settings', title: 'she aint allat',
+      support: 'Need support?', settings: 'Settings', title: 'they aint allat',
+      skip: 'Skip to content', empty_trig: 'No triggers yet. Add a name, handle or word above to start.',
+      empty_sites: 'No sites watched yet. Add a site above, then press Allow this site.',
+      empty_pool: 'No pop-ups yet. Add a line or a picture above.',
+      trig_added: 'Trigger added.', trig_dup: 'That trigger is already on your list.', trig_full: 'You have 500 triggers. Remove one first.',
+      site_bad: 'That does not look like a site address. Try something like instagram.com.', site_denied: 'Site access was not granted, so nothing was added.', site_added: 'Site added.', cleared: 'Cleared.',
       h_lang: 'Language', h_trig: 'Your triggers', h_sites: 'Sites to watch', h_pool: 'Your pop-ups', h_data: 'Your data', h_support: 'Support',
       trig_help: 'Words that should interrupt you. They stay on this device. Short names (under 5 letters) only match whole words.',
       value: 'Word, handle or URL pattern', kind: 'Type', sens: 'Sensitivity', level: 'Intervention',
@@ -28,7 +33,7 @@
       insights: 'Insights', ins_empty: 'Nothing yet. That is fine.', ins_today: 'Detours today: {n}', ins_days: 'Detours per day (last 14 days)',
       ins_heat: 'When urges show up (hour by weekday)', ins_domains: 'Where they show up', ins_trend: 'This week', ins_csv: 'Export CSV',
       tr_quiet: 'Quieter than last week.', tr_same: 'About the same as last week.', tr_busy: 'A busier week than the last. That happens, and it is okay.', tr_none: 'Not enough yet to compare.',
-      ins_note: 'A detour is a pause you chose. Looking anyway is never counted against you.', col_day: 'Day', col_n: 'Detours', col_site: 'Site', col_urges: 'Urges',
+      ins_note: 'A detour is a pause you chose. Looking anyway is never counted against you.', col_day: 'Day', col_n: 'Detours', col_site: 'Site', col_urges: 'Urges', col_bar: 'Trend',
       letters: 'Unsent letters', let_help: 'Write what you want to say. You do not have to send it. A locked letter stays hidden from you until the date you pick.',
       let_body: 'Your letter', let_delay: 'Hide it for', d_1: '1 day', d_3: '3 days', d_7: '7 days', d_30: '30 days', let_lock: 'Lock this letter',
       let_locked: 'Locked until {n}', let_open: 'Ready to read. It opened on {n}.', let_read: 'Read it', let_shred: 'Shred', let_from: 'Letter from {n}',
@@ -63,7 +68,12 @@
       pic: 'Gambar yang kamu pilih', back: 'Bawa aku kembali', cont: 'Tetap lanjut', close: 'Tutup', wait: 'Kamu bisa lanjut dalam {n} dtk',
       label: 'Jeda yang kamu siapkan sendiri', fallback: 'Kamu menyiapkan jeda ini dengan sengaja. Tarik napas pelan dulu.',
       urge: 'Aku mau mengintip', looked: 'Aku tetap mengintip', looked_ok: 'Dicatat. Tanpa streak, tanpa papan skor. Berbaik hatilah pada dirimu.',
-      support: 'Butuh dukungan?', settings: 'Pengaturan', title: 'she aint allat',
+      support: 'Butuh dukungan?', settings: 'Pengaturan', title: 'they aint allat',
+      skip: 'Lewati ke konten', empty_trig: 'Belum ada pemicu. Tambahkan nama, handle, atau kata di atas untuk mulai.',
+      empty_sites: 'Belum ada situs yang dipantau. Tambahkan situs di atas lalu tekan Izinkan situs ini.',
+      empty_pool: 'Belum ada pop-up. Tambahkan kalimat atau gambar di atas.',
+      trig_added: 'Pemicu ditambahkan.', trig_dup: 'Pemicu itu sudah ada di daftarmu.', trig_full: 'Kamu punya 500 pemicu. Hapus satu dulu.',
+      site_bad: 'Itu bukan alamat situs yang valid. Coba seperti instagram.com.', site_denied: 'Izin situs tidak diberikan, jadi tidak ada yang ditambahkan.', site_added: 'Situs ditambahkan.', cleared: 'Dihapus.',
       h_lang: 'Bahasa', h_trig: 'Pemicu kamu', h_sites: 'Situs yang dipantau', h_pool: 'Pop-up kamu', h_data: 'Data kamu', h_support: 'Dukungan',
       trig_help: 'Kata yang harus menghentikanmu. Tetap tersimpan di perangkat ini. Nama pendek (di bawah 5 huruf) hanya cocok sebagai kata utuh.',
       value: 'Kata, handle, atau pola URL', kind: 'Jenis', sens: 'Kepekaan', level: 'Tingkat intervensi',
@@ -86,7 +96,7 @@
       insights: 'Wawasan', ins_empty: 'Belum ada. Tidak apa-apa.', ins_today: 'Pengalihan hari ini: {n}', ins_days: 'Pengalihan per hari (14 hari terakhir)',
       ins_heat: 'Kapan dorongan muncul (jam menurut hari)', ins_domains: 'Di mana muncul', ins_trend: 'Minggu ini', ins_csv: 'Ekspor CSV',
       tr_quiet: 'Lebih tenang dari minggu lalu.', tr_same: 'Hampir sama dengan minggu lalu.', tr_busy: 'Minggu yang lebih ramai dari sebelumnya. Itu wajar, dan tidak apa-apa.', tr_none: 'Belum cukup untuk dibandingkan.',
-      ins_note: 'Pengalihan adalah jeda yang kamu pilih. Tetap mengintip tidak pernah dihitung sebagai kesalahan.', col_day: 'Hari', col_n: 'Pengalihan', col_site: 'Situs', col_urges: 'Dorongan',
+      ins_note: 'Pengalihan adalah jeda yang kamu pilih. Tetap mengintip tidak pernah dihitung sebagai kesalahan.', col_day: 'Hari', col_n: 'Pengalihan', col_site: 'Situs', col_urges: 'Dorongan', col_bar: 'Tren',
       letters: 'Surat tak terkirim', let_help: 'Tulis apa yang ingin kamu katakan. Kamu tidak harus mengirimnya. Surat yang dikunci tersembunyi darimu sampai tanggal yang kamu pilih.',
       let_body: 'Suratmu', let_delay: 'Sembunyikan selama', d_1: '1 hari', d_3: '3 hari', d_7: '7 hari', d_30: '30 hari', let_lock: 'Kunci surat ini',
       let_locked: 'Terkunci sampai {n}', let_open: 'Siap dibaca. Terbuka pada {n}.', let_read: 'Baca', let_shred: 'Hancurkan', let_from: 'Surat tanggal {n}',
@@ -118,7 +128,9 @@
       locale_note: 'Pengalihan tercatat:'
     }
   };
-  const S = (globalThis.SAA = globalThis.SAA || {});
-  S.lang = (navigator.language || 'en').toLowerCase().startsWith('id') ? 'id' : 'en';
-  S.t = (k, v, w) => (D[S.lang][k] ?? D.en[k] ?? k).replace('{n}', v ?? '').replace('{s}', w ?? '');
+  const S = (globalThis.TAA = globalThis.TAA || {});
+  S.D = D;
+  S.lang = (typeof navigator !== 'undefined' && (navigator.language || '').toLowerCase().startsWith('id')) ? 'id' : 'en';
+  // Function replacers keep user text literal (no $& style patterns).
+  S.t = (k, v, w) => (D[S.lang][k] ?? D.en[k] ?? k).replace('{n}', () => String(v ?? '')).replace('{s}', () => String(w ?? ''));
 })();

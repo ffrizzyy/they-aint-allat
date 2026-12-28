@@ -3,6 +3,7 @@
 // The support page never loads this file, so help is never behind a lock (SAF-04).
 (function () {
   const ITER = 200000;
+  const PREFIXES = ['taa-', 'saa-']; // old brand ids are wiped too
   const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
   const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   async function derive(pass, salt, iter) {
@@ -24,7 +25,7 @@
   async function wipe() {
     await chrome.storage.local.clear();
     await chrome.storage.session.clear();
-    const ids = (await chrome.scripting.getRegisteredContentScripts()).filter((x) => x.id.startsWith('saa-')).map((x) => x.id);
+    const ids = (await chrome.scripting.getRegisteredContentScripts()).filter((x) => PREFIXES.some((p) => x.id.startsWith(p))).map((x) => x.id);
     if (ids.length) await chrome.scripting.unregisterContentScripts({ ids });
     await chrome.permissions.remove({ origins: (await chrome.permissions.getAll()).origins || [] }).catch(() => {});
   }
@@ -37,8 +38,8 @@
       const { settings = {}, lock } = await chrome.storage.local.get(['settings', 'lock']); // lock lives apart from settings so content scripts never load the hash
       const { unlockedUntil = 0 } = await chrome.storage.session.get('unlockedUntil');
       if (!lock || unlockedUntil > Date.now()) { main.hidden = false; return; }
-      if (settings.locale) SAA.lang = settings.locale;
-      const { t } = SAA;
+      if (settings.locale) { TAA.lang = settings.locale; document.documentElement.lang = TAA.lang; }
+      const { t } = TAA;
       const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
       const pass = el('input', { type: 'password', autocomplete: 'current-password', required: true, id: 'lock-pass' });
       const label = el('label', {}, el('span', { textContent: t('lock_pass') }), pass);
@@ -46,9 +47,14 @@
       err.setAttribute('role', 'alert');
       const form = el('form', {}, label, el('button', { className: 'primary', textContent: t('lock_unlock') }), err);
       const help = el('button', { className: 'link', type: 'button', textContent: t('support'), onclick: () => chrome.tabs.create({ url: chrome.runtime.getURL('support.html') }) });
-      const forgot = el('button', { type: 'button', textContent: t('lock_forgot'), onclick: async () => { if (confirm(t('lock_forgot_confirm'))) { await wipe(); location.reload(); } } });
-      const box = el('div', {}, el('h1', { textContent: t('lock_title') }), el('p', { className: 'muted', textContent: t('lock_prompt') }), form, el('p', {}, help), el('p', {}, forgot));
-      box.style.cssText = 'max-width:420px;margin:0 auto;padding:48px 16px';
+      const forgot = el('button', { className: 'link', type: 'button', textContent: t('lock_forgot'), onclick: async () => { if (confirm(t('lock_forgot_confirm'))) { await wipe(); location.reload(); } } });
+      const brand = el('div', { className: 'lock-brand' },
+        el('img', { className: 'only-light', src: chrome.runtime.getURL('icons/lockup-light.svg'), alt: '', width: 589, height: 128 }),
+        el('img', { className: 'only-dark', src: chrome.runtime.getURL('icons/lockup-dark.svg'), alt: '', width: 589, height: 128 }));
+      brand.setAttribute('role', 'img');
+      brand.setAttribute('aria-label', t('title'));
+      const box = el('div', { className: 'lock-wrap' },
+        el('div', { className: 'card lock-card' }, brand, el('h1', { textContent: t('lock_title') }), el('p', { className: 'muted', textContent: t('lock_prompt') }), form, el('p', {}, help), el('p', {}, forgot)));
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-modal', 'true');
       box.setAttribute('aria-label', t('lock_title'));
@@ -68,7 +74,7 @@
   const api = { make, verify, wipe, gate, ITER };
   if (typeof module !== 'undefined') module.exports = api;
   else {
-    globalThis.SAA = Object.assign(globalThis.SAA || {}, { lock: api });
+    globalThis.TAA = Object.assign(globalThis.TAA || {}, { lock: api });
     gate();
   }
 })();

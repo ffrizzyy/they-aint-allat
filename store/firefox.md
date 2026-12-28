@@ -2,7 +2,7 @@
 
 ## Name
 
-she aint allat
+they aint allat
 
 ## Summary (limit 250 characters)
 
@@ -22,7 +22,7 @@ self-help, wellbeing, privacy, focus, pop-up
 
 ## Support site
 
-https://github.com/ffrizzyy/she-aint-allat/issues
+https://github.com/ffrizzyy/they-aint-allat/issues
 
 ## Privacy policy
 
@@ -42,5 +42,5 @@ The manifest says the extension collects no data. That matches PRIVACY.md.
 - No network requests, no remote code, no eval. Search the code for `fetch`: there is none.
 - Site access is optional and asked for one site at a time (`optional_host_permissions`), then a content script is registered for that site only.
 - To test: open the add-on Settings, add the trigger "banana" (Free text, Level 1), allow wikipedia.org, open it and type "banana" in the search box. A blur and a card appear.
-- Add-on id in the manifest: change `she-aint-allat@example.com` to your own before the first submission. It cannot be changed later.
+- Add-on id in the manifest: change `they-aint-allat@example.com` to your own before the first submission. It cannot be changed later.
 - Minimum Firefox version: 128.

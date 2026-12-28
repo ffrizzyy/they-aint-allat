@@ -75,5 +75,5 @@
 
   const api = { norm, loose, glob, build, scan, scanUrl, SAFE, isSafeHost };
   if (typeof module !== 'undefined') module.exports = api;
-  else globalThis.SAA = Object.assign(globalThis.SAA || {}, { matcher: api });
+  else globalThis.TAA = Object.assign(globalThis.TAA || {}, { matcher: api });
 })();

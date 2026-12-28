@@ -1,13 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<title>she aint allat, try it</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' file: data:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Try they aint allat</title>
+<link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="../ui.css"><link rel="stylesheet" href="demo.css"></head>
 <body><main id="page">
+<a class="skip" href="#demo" id="t-skip">Skip to content</a>
+<header class="pagehead">
+<div class="demo-top">
+<div class="brand" role="img" aria-label="they aint allat">
+<img class="only-light" src="../icons/lockup-light.svg" alt="" width="589" height="128">
+<img class="only-dark" src="../icons/lockup-dark.svg" alt="" width="589" height="128">
+</div>
 <label class="lang"><span id="l-lang">Language</span><select id="lang"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select></label>
-<h1 id="t-title"></h1>
-<p id="t-intro"></p>
-<p class="muted" id="t-privacy"></p>
+</div>
+<h1 id="t-title">Try they aint allat, no install</h1>
+<p class="lead" id="t-intro"></p>
+</header>
+
+<p class="card muted" id="t-privacy"></p>
+<section class="card" id="demo">
 <label><span id="l-words"></span><input id="words" value="Alex, Jordan" maxlength="200" autocomplete="off"></label>
 <fieldset><legend id="l-level"></legend>
 <label class="check"><input type="radio" name="lv" value="0"><span id="lv0"></span></label>
@@ -16,6 +28,7 @@
 </fieldset>
 <label><span id="l-box"></span><input id="box" type="search" autocomplete="off"></label>
 <p class="muted" id="t-hint"></p>
+</section>
 <p><small class="muted" id="t-disc"></small></p>
 </main>
 <script src="../matcher.js"></script><script src="demo.js"></script>
